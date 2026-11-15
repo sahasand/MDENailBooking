@@ -111,9 +111,8 @@
   .mark { justify-self: center; margin: 22px 0 8px; padding: 4px 14px; border-radius: 999px; background: var(--wash); font-size: .82rem; font-weight: 700; letter-spacing: .02em; }
 
   /* Laura's side: a small photo, then her messages */
-  .her { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 4px 8px; align-items: end; justify-items: start; margin-top: 4px; }
-  .her > .mini { grid-row: 1 / -1; align-self: end; width: 30px; height: 30px; border-radius: 50%; object-fit: cover; object-position: center 12%; }
-  .her > :not(.mini) { grid-column: 2; }
+  .her { position: relative; display: grid; gap: 4px; justify-items: start; margin-top: 4px; padding-left: 38px; }
+  .her > .mini { position: absolute; left: 0; bottom: 0; width: 30px; height: 30px; border-radius: 50%; object-fit: cover; object-position: center 12%; }
   .b {
     max-width: min(27rem, 100%);
     padding: 11px 15px;
@@ -181,15 +180,37 @@
 
   /* Where the message box would be: the way to actually write to her */
   .compose { position: sticky; bottom: 0; z-index: 20; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--bubble) 88%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-top: 1px solid var(--rule); }
-  .compose a { display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 20px; border: 1.5px solid var(--rule); border-radius: 999px; background: var(--bubble); text-decoration: none; transition: border-color .15s ease; }
-  .compose a:hover { border-color: var(--paint); }
-  .compose .field { margin-right: auto; font-weight: 500; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .compose .send { display: grid; place-items: center; width: 46px; height: 46px; flex: none; border-radius: 50%; background: var(--paint); color: var(--on-paint); transition: background-color .15s ease; }
-  .compose a:hover .send { background: var(--paint-dark); }
+  .compose { display: flex; align-items: center; gap: 10px; }
+  .compose input { flex: 1; min-width: 0; padding: 13px 20px; border: 1.5px solid var(--rule); border-radius: 999px; background: var(--bubble); color: var(--deep); font: inherit; font-size: 1.0625rem; }
+  .compose input::placeholder { color: var(--soft); opacity: 1; }
+  .compose input:focus { outline: none; border-color: var(--paint); }
+  .compose .send { display: grid; place-items: center; width: 48px; height: 48px; flex: none; padding: 0; border: 0; border-radius: 50%; background: var(--paint); color: var(--on-paint); cursor: pointer; transition: background-color .15s ease; }
+  .compose .send:hover { background: var(--paint-dark); }
   .compose svg { width: 24px; height: 24px; fill: currentColor; }
 
   .foot { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 4px 22px 24px; font-size: .88rem; color: var(--soft); }
   .foot a { margin-left: auto; font-weight: 700; }
+
+  /* The live conversation */
+  [hidden] { display: none !important; }
+  .bank, .topic { display: contents; }
+  .js .bank, .js .replies.static { display: none; }
+  .chat { display: flex; flex-direction: column; min-height: 78svh; }
+  .thread { flex: 1; align-content: start; }
+  .thread > *, .her > * { scroll-margin-bottom: 120px; }
+  .replies button { padding: 8px 15px; border: 1.5px solid var(--paint); border-radius: 999px; background: var(--bubble); color: var(--paint-dark); font: inherit; font-weight: 700; font-size: .98rem; text-align: left; cursor: pointer; transition: background-color .15s ease, color .15s ease; }
+  .replies button:hover { background: var(--paint); color: var(--on-paint); }
+  .replies .all { border-color: transparent; background: none; color: var(--soft); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+  .replies .all:hover { background: none; color: var(--deep); }
+  .dots { display: flex; gap: 5px; align-items: center; justify-content: center; width: 62px; height: 42px; }
+  .dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--soft); }
+  @media (min-width: 980px) { .chat { min-height: calc(100vh - 56px); } }
+  @media (prefers-reduced-motion: no-preference) {
+    .dots i { animation: dot 1s ease-in-out infinite; }
+    .dots i:nth-child(2) { animation-delay: .15s; }
+    .dots i:nth-child(3) { animation-delay: .3s; }
+    .pop { animation: arrive .35s cubic-bezier(.2, .7, .2, 1) backwards; }
+  }
 
   /* One load moment: Laura is typing, then her first messages arrive */
   .typing { display: none; }
@@ -247,15 +268,17 @@
         <p class="b arrive" style="--i:1" data-i18n="x.hi2">Hago manicure y pedicure a domicilio. Voy a tu hotel, Airbnb o apartamento en Medellín.</p>
         <p class="b arrive" style="--i:2" data-i18n="x.hi3">¿Qué querés saber?</p>
       </div>
-      <nav class="replies arrive" style="--i:3" data-i18n-aria="nav.aria" aria-label="Secciones">
+      <nav class="replies static arrive" style="--i:3" data-i18n-aria="nav.aria" aria-label="Secciones">
         <a href="#services" data-i18n="nav.services">Servicios</a>
         <a href="#about" data-i18n="nav.about">Sobre mí</a>
         <a href="#how" data-i18n="nav.how">Cómo funciona</a>
         <a href="#faq" data-i18n="nav.faq">Preguntas</a>
       </nav>
 
-      <!-- SERVICES -->
-      <p class="mark" id="services" data-i18n="nav.services">Servicios</p>
+      <!-- Every topic of the conversation. With JavaScript these stay hidden and are
+           played one at a time as the visitor asks. Without it, they show as a plain thread. -->
+      <div class="bank">
+      <section class="topic" data-topic="services" id="services">
       <h2 class="me" data-i18n="x.ask-services">¿Qué hacés y cuánto cuesta?</h2>
       <div class="her">
         <img class="mini" src="laura-nails.webp" width="768" height="1365" alt="" loading="lazy" decoding="async" />
@@ -320,29 +343,31 @@
 
         <p class="b end" data-i18n="x.extras">A cualquiera le podés sumar extras: decoración por uña, puntas francesas, retiro de gel o 15 minutos más de masaje.</p>
       </div>
-
+      </section>
+      <section class="topic" data-topic="travel">
       <h3 class="me" data-i18n="x.ask-travel">¿Cobrás el desplazamiento?</h3>
       <div class="her">
         <img class="mini" src="laura-nails.webp" width="768" height="1365" alt="" loading="lazy" decoding="async" />
         <p class="b" data-i18n="x.travel">En Poblado, Laureles y Envigado va incluido. Para otros barrios es una platica pequeña.</p>
       </div>
-
+      </section>
+      <section class="topic" data-topic="pay">
       <h3 class="me" data-i18n="x.ask-pay">¿Y cómo te pago?</h3>
       <div class="her">
         <img class="mini" src="laura-nails.webp" width="768" height="1365" alt="" loading="lazy" decoding="async" />
         <p class="b" data-i18n="faq.a5">Lo más fácil es efectivo en pesos. También recibo Nequi, Daviplata y transferencias internacionales por Wise. Todavía no tengo datáfono, ¡disculpame!</p>
         <p class="b" data-i18n="x.pay2">Si pagás en dólares, calculo más o menos 4.000 pesos por dólar. La tasa del día puede variar.</p>
       </div>
-
+      </section>
+      <section class="topic" data-topic="group">
       <h3 class="me" data-i18n="x.ask-group">Somos varias, ¿podés atendernos a todas?</h3>
       <div class="her">
         <img class="mini" src="laura-nails.webp" width="768" height="1365" alt="" loading="lazy" decoding="async" />
         <p class="b" data-i18n="faq.a6">¡Claro que sí, me encantan! Puedo atender hasta 3 o 4 personas seguidas en el mismo lugar. Decime cuántas son y a qué hora, y armo un plan para el grupo.</p>
         <a class="btn" href="https://wa.me/573006159715" data-wa data-wa-text-key="group.prefill" target="_blank" rel="noopener noreferrer" data-i18n="group.cta">Pedir tarifa de grupo</a>
       </div>
-
-      <!-- ABOUT -->
-      <p class="mark" id="about" data-i18n="nav.about">Sobre mí</p>
+      </section>
+      <section class="topic" data-topic="about" id="about">
       <h2 class="me" data-i18n="x.ask-about">¿Y vos quién sos?</h2>
       <div class="her">
         <img class="mini" src="laura-nails.webp" width="768" height="1365" alt="" loading="lazy" decoding="async" />
@@ -362,9 +387,8 @@
           </ul>
         </div>
       </div>
-
-      <!-- HOW -->
-      <p class="mark" id="how" data-i18n="nav.how">Cómo funciona</p>
+      </section>
+      <section class="topic" data-topic="how" id="how">
       <h2 class="me" data-i18n="x.ask-how">¿Cómo funciona?</h2>
       <div class="her">
         <img class="mini" src="laura-nails.webp" width="768" height="1365" alt="" loading="lazy" decoding="async" />
@@ -372,28 +396,31 @@
         <p class="b num" data-n="2"><span data-i18n="x.how2">Llego con todo: lámpara, esmaltes, toallas e instrumentos. Vos no tenés que preparar nada.</span></p>
         <p class="b num" data-n="3"><span data-i18n="x.how3">Quedás con las uñas divinas. Después te escribo para saber si quedaste feliz.</span></p>
       </div>
-
-      <!-- FAQ -->
-      <p class="mark" id="faq" data-i18n="nav.faq">Preguntas</p>
-      <h2 class="me" data-i18n="x.ask-more">Tengo un par de preguntas más</h2>
-      <div class="her">
-        <img class="mini" src="laura-nails.webp" width="768" height="1365" alt="" loading="lazy" decoding="async" />
-        <p class="b" data-i18n="x.more">Dale, preguntá tranqui.</p>
-      </div>
+      </section>
+      <section class="topic" data-topic="q1" id="faq">
       <h3 class="me" data-i18n="faq.q1">¿Con cuánto tiempo de anticipación reservo?</h3>
       <div class="her"><img class="mini" src="laura-nails.webp" width="768" height="1365" alt="" loading="lazy" decoding="async" /><p class="b" data-i18n="faq.a1">Las tardes entre semana suelen estar tranquilas, muchas veces te puedo atender el mismo día o el día anterior. Los fines de semana y los domingos antes de un vuelo se llenan rápido, así que para esos cupos mejor reservá con 2 o 3 días.</p></div>
+      </section>
+      <section class="topic" data-topic="q2">
       <h3 class="me" data-i18n="faq.q2">¿Es seguro que alguien venga a mi Airbnb?</h3>
       <div class="her"><img class="mini" src="laura-nails.webp" width="768" height="1365" alt="" loading="lazy" decoding="async" /><p class="b" data-i18n="faq.a2">Te entiendo perfecto, es una pregunta justa. Si querés, te mando una foto de mi cédula antes de ir, o nos vemos en la portería y subimos juntas. Los anfitriones y porteros acá ya están acostumbrados. En Medellín es supercomún que alguien venga a la casa para servicios de belleza.</p></div>
+      </section>
+      <section class="topic" data-topic="q3">
       <h3 class="me" data-i18n="faq.q3">¿Qué idiomas hablás?</h3>
       <div class="her"><img class="mini" src="laura-nails.webp" width="768" height="1365" alt="" loading="lazy" decoding="async" /><p class="b" data-i18n="faq.a3">El español es mi idioma de siempre. El inglés lo estoy aprendiendo (despacito pero con ganas), así que para los detalles, Google Translate y yo somos un buen equipo. Escribime tranqui en el idioma que más fácil te quede, nos entendemos.</p></div>
+      </section>
+      <section class="topic" data-topic="q4">
       <h3 class="me" data-i18n="faq.q4">¿Hacés decoración de uñas o solo esmalte básico?</h3>
       <div class="her"><img class="mini" src="laura-nails.webp" width="768" height="1365" alt="" loading="lazy" decoding="async" /><p class="b" data-i18n="faq.a4">Cosas sencillas como puntas francesas, una uña de acento o líneas básicas, sí, todo bien. Para algo muy elaborado (3D, arte superdetallado), te digo de frente y te recomiendo a una amiga que se dedica a eso.</p></div>
+      </section>
+      <section class="topic" data-topic="q7">
       <h3 class="me" data-i18n="faq.q7">¿Qué pasa si se me salta el esmalte después?</h3>
       <div class="her"><img class="mini" src="laura-nails.webp" width="768" height="1365" alt="" loading="lazy" decoding="async" /><p class="b" data-i18n="faq.a7">Si el manicure en gel se te salta dentro de los primeros 5 días, mandame una foto y voy a arreglártelo sin costo. El esmalte normal no tiene la misma garantía porque no está hecho para durar tanto, pero siempre te digo de frente cuál te sirve mejor para la semana que tenés planeada.</p></div>
-
-      <div class="her" style="margin-top:18px">
+      </section>
+      <div class="her closing">
         <img class="mini" src="laura-nails.webp" width="768" height="1365" alt="" loading="lazy" decoding="async" />
         <p class="b" data-i18n="x.bye">Cuando quieras, escribime y buscamos un momento que te quede bien. Suelo responder en menos de 15 minutos.</p>
+      </div>
       </div>
 
     </div>
@@ -404,12 +431,10 @@
       <a href="index.html" data-i18n="x.all">Ver todos los diseños</a>
     </footer>
 
-    <div class="compose">
-      <a href="https://wa.me/573006159715" data-wa target="_blank" rel="noopener noreferrer">
-        <span class="field" data-i18n="x.compose">Escribile a Laura por WhatsApp</span>
-        <span class="send" aria-hidden="true"><svg><use href="#i-wa"/></svg></span>
-      </a>
-    </div>
+    <form class="compose" id="compose">
+      <input id="msg" type="text" autocomplete="off" enterkeyhint="send" data-i18n-ph="x.compose" data-i18n-aria="x.compose" aria-label="Escribí tu mensaje para Laura" placeholder="Escribí tu mensaje para Laura" />
+      <button class="send" type="submit" data-i18n-aria="x.book-send" aria-label="Enviar por WhatsApp"><svg aria-hidden="true"><use href="#i-wa"/></svg></button>
+    </form>
 
   </main>
 
@@ -705,7 +730,25 @@
       'x.ask-more': 'Tengo un par de preguntas más',
       'x.more': 'Dale, preguntá tranqui.',
       'x.bye': 'Cuando quieras, escribime y buscamos un momento que te quede bien. Suelo responder en menos de 15 minutos.',
-      'x.compose': 'Escribile a Laura por WhatsApp',
+      'x.compose': 'Escribí tu mensaje para Laura',
+      'x.sent': 'Se abre WhatsApp con tu mensaje. Por ahí te respondo yo.',
+      'x.show-all': 'Ver toda la charla',
+      'x.book-say': 'Quiero reservar: ',
+      'x.book-when': '¡De una! ¿Para cuándo lo querés?',
+      'x.when-1': 'Hoy',
+      'x.when-2': 'Mañana',
+      'x.when-3': 'Este fin de semana',
+      'x.when-4': 'Otro día',
+      'x.book-where': '¿En qué zona te estás quedando?',
+      'x.zone-1': 'Poblado',
+      'x.zone-2': 'Laureles',
+      'x.zone-3': 'Envigado',
+      'x.zone-4': 'Otro barrio',
+      'x.book-other': 'Para otros barrios cobro una platica pequeña por el desplazamiento.',
+      'x.book-done': 'Listo, ya quedó armado tu mensaje. Mandámelo por WhatsApp y te confirmo la hora.',
+      'x.book-send': 'Enviar por WhatsApp',
+      'x.msg-when': 'Para: ',
+      'x.msg-zone': 'Zona: ',
       'x.all': 'Ver todos los diseños'
     },
     en: {
@@ -732,13 +775,38 @@
       'x.ask-more': 'I have a couple more questions',
       'x.more': 'Sure, ask away.',
       'x.bye': "Whenever you like, message me and we'll find a time that works. I usually answer within 15 minutes.",
-      'x.compose': 'Message Laura on WhatsApp',
+      'x.compose': 'Write your message to Laura',
+      'x.sent': "WhatsApp opens with your message. I'll answer you there.",
+      'x.show-all': 'See the whole chat',
+      'x.book-say': 'I want to book: ',
+      'x.book-when': 'Sure! When would you like it?',
+      'x.when-1': 'Today',
+      'x.when-2': 'Tomorrow',
+      'x.when-3': 'This weekend',
+      'x.when-4': 'Another day',
+      'x.book-where': 'Which area are you staying in?',
+      'x.zone-1': 'Poblado',
+      'x.zone-2': 'Laureles',
+      'x.zone-3': 'Envigado',
+      'x.zone-4': 'Another area',
+      'x.book-other': "For other areas there's a small travel fee.",
+      'x.book-done': "Done, your message is ready. Send it to me on WhatsApp and I'll confirm the time.",
+      'x.book-send': 'Send on WhatsApp',
+      'x.msg-when': 'For: ',
+      'x.msg-zone': 'Area: ',
       'x.all': 'See all designs'
     }
   };
   Object.keys(CHAT).forEach(function (lang) {
     Object.keys(CHAT[lang]).forEach(function (key) { I18N[lang][key] = CHAT[lang][key]; });
   });
+
+  // The booking link built in the chat: service, day and area in one message
+  function bookHref(a) {
+    var d = I18N[root.lang];
+    var msg = d['svc-' + a.dataset.svc + '.prefill'] + ' ' + d['x.msg-when'] + d[a.dataset.when].toLowerCase() + '. ' + d['x.msg-zone'] + d[a.dataset.zone] + '.';
+    a.setAttribute('href', WA_URL + '?text=' + encodeURIComponent(msg));
+  }
 
   function setLang(lang) {
     if (!I18N[lang]) return;
@@ -766,6 +834,11 @@
       var msg = dict[el.dataset.waTextKey || 'wa.default-text'];
       el.setAttribute('href', msg ? WA_URL + '?text=' + encodeURIComponent(msg) : WA_URL);
     });
+    document.querySelectorAll('[data-i18n-ph]').forEach(function (el) {
+      var txt = dict[el.dataset.i18nPh];
+      if (txt != null) el.setAttribute('placeholder', txt);
+    });
+    document.querySelectorAll('a.book').forEach(bookHref);
     try { localStorage.setItem('lang', lang); } catch (e) { /* private mode, ignore */ }
   }
   document.querySelectorAll('.lang-btn').forEach(function (btn) {
@@ -774,6 +847,204 @@
   var storedLang = null;
   try { storedLang = localStorage.getItem('lang'); } catch (e) { /* ignore */ }
   setLang(storedLang && I18N[storedLang] ? storedLang : 'es');
+
+  /* ── The live conversation ──
+     Every topic sits in .bank. Tapping a question moves that topic into the thread:
+     the question first, then Laura "types" and her messages arrive one by one.
+     Then the next questions are offered. Nothing here is generated; it is the same
+     text as the static page, played in the order the visitor asks. */
+  var thread = document.querySelector('.thread');
+  var bank = document.querySelector('.bank');
+  var fast = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var MAIN = ['services', 'about', 'how'];
+  var SUBS = { services: ['travel', 'pay', 'group'] };
+  var FAQ = ['q1', 'q2', 'q3', 'q4', 'q7'];
+  var asked = {};
+  var busy = false;
+  var closed = false;
+
+  function tr(key) { return I18N[root.lang][key]; }
+  function wait(ms) { return new Promise(function (done) { setTimeout(done, fast ? 0 : ms); }); }
+  function reveal(el) {
+    el.classList.add('pop');
+    el.scrollIntoView({ block: 'end', behavior: fast ? 'auto' : 'smooth' });
+  }
+  function make(tag, cls, key) {
+    var el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (key) { el.dataset.i18n = key; el.textContent = tr(key); }
+    return el;
+  }
+  function herGroup(items) {
+    var g = make('div', 'her');
+    var img = document.createElement('img');
+    img.className = 'mini'; img.src = 'laura-nails.webp'; img.alt = '';
+    g.appendChild(img);
+    items.forEach(function (it) { g.appendChild(it); });
+    return g;
+  }
+
+  // Laura answers: dots first, then each message in turn
+  function say(group) {
+    var items = Array.prototype.filter.call(group.children, function (c) { return !c.classList.contains('mini'); });
+    items.forEach(function (c) { c.hidden = true; });
+    var dots = make('div', 'b dots');
+    dots.setAttribute('aria-hidden', 'true');
+    dots.innerHTML = '<i></i><i></i><i></i>';
+    group.appendChild(dots);
+    thread.appendChild(group);
+    reveal(dots);
+    var chain = wait(750);
+    items.forEach(function (item, n) {
+      chain = chain.then(function () {
+        item.hidden = false;
+        reveal(item);
+        if (n === items.length - 1) dots.remove(); else reveal(dots);
+        return wait(n === items.length - 1 ? 250 : 620);
+      });
+    });
+    return chain;
+  }
+
+  function clearReplies() {
+    var r = thread.querySelector('.replies.live');
+    if (r) r.remove();
+  }
+  function offer(buttons) {
+    var box = make('div', 'replies live');
+    buttons.forEach(function (b) { box.appendChild(b); });
+    thread.appendChild(box);
+    reveal(box);
+  }
+  function remaining() {
+    var list = [];
+    Object.keys(SUBS).forEach(function (parent) {
+      if (asked[parent]) SUBS[parent].forEach(function (t) { if (!asked[t]) list.push(t); });
+    });
+    MAIN.concat(FAQ).forEach(function (t) { if (!asked[t]) list.push(t); });
+    return list;
+  }
+  function close() {
+    if (closed) return Promise.resolve();
+    closed = true;
+    return say(bank.querySelector('.closing'));
+  }
+  function next() {
+    var list = remaining();
+    if (!list.length) return close();
+    var buttons = list.slice(0, 4).map(function (name) {
+      var q = bank.querySelector('[data-topic="' + name + '"] .me');
+      var b = make('button', '', q.dataset.i18n);
+      b.type = 'button';
+      b.addEventListener('click', function () { play(name); });
+      return b;
+    });
+    var all = make('button', 'all', 'x.show-all');
+    all.type = 'button';
+    all.addEventListener('click', showAll);
+    buttons.push(all);
+    offer(buttons);
+    return Promise.resolve();
+  }
+
+  function play(name) {
+    if (busy || asked[name]) return;
+    busy = true;
+    asked[name] = true;
+    clearReplies();
+    var parts = Array.prototype.slice.call(bank.querySelector('[data-topic="' + name + '"]').children);
+    var chain = Promise.resolve();
+    parts.forEach(function (part) {
+      chain = chain.then(function () {
+        if (part.classList.contains('me')) { thread.appendChild(part); reveal(part); return wait(350); }
+        return say(part);
+      });
+    });
+    chain.then(function () { busy = false; return next(); });
+  }
+
+  // For people who would rather read it all at once
+  function showAll() {
+    if (busy) return;
+    clearReplies();
+    remaining().forEach(function (name) {
+      asked[name] = true;
+      Array.prototype.slice.call(bank.querySelector('[data-topic="' + name + '"]').children).forEach(function (part) { thread.appendChild(part); });
+    });
+    if (!closed) { closed = true; thread.appendChild(bank.querySelector('.closing')); }
+  }
+
+  // Booking, step by step: service, day, area, then one WhatsApp message with all three
+  function choose(keys, then) {
+    offer(keys.map(function (key) {
+      var b = make('button', '', key);
+      b.type = 'button';
+      b.addEventListener('click', function () {
+        clearReplies();
+        var mine = make('p', 'me', key);
+        thread.appendChild(mine);
+        reveal(mine);
+        then(key);
+      });
+      return b;
+    }));
+  }
+  function book(svc) {
+    busy = true;
+    clearReplies();
+    var mine = make('p', 'me');
+    mine.appendChild(make('span', '', 'x.book-say'));
+    mine.appendChild(make('span', '', 'svc-' + svc + '.name'));
+    thread.appendChild(mine);
+    reveal(mine);
+    wait(350).then(function () { return say(herGroup([make('p', 'b', 'x.book-when')])); }).then(function () {
+      choose(['x.when-1', 'x.when-2', 'x.when-3', 'x.when-4'], function (when) {
+        wait(350).then(function () { return say(herGroup([make('p', 'b', 'x.book-where')])); }).then(function () {
+          choose(['x.zone-1', 'x.zone-2', 'x.zone-3', 'x.zone-4'], function (zone) {
+            var link = make('a', 'btn book', 'x.book-send');
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.dataset.svc = svc;
+            link.dataset.when = when;
+            link.dataset.zone = zone;
+            bookHref(link);
+            var items = [];
+            if (zone === 'x.zone-4') items.push(make('p', 'b', 'x.book-other'));
+            items.push(make('p', 'b', 'x.book-done'));
+            items.push(link);
+            wait(350).then(function () { return say(herGroup(items)); }).then(function () { busy = false; return next(); });
+          });
+        });
+      });
+    });
+  }
+  thread.addEventListener('click', function (e) {
+    var btn = e.target.closest('.card .btn');
+    if (!btn || busy) return; // while Laura is "typing", the button just opens WhatsApp
+    e.preventDefault();
+    book(btn.dataset.waTextKey.replace('svc-', '').replace('.prefill', ''));
+  });
+
+  // The message box: whatever is typed goes to Laura's WhatsApp
+  document.getElementById('compose').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var input = document.getElementById('msg');
+    var text = input.value.trim();
+    window.open(WA_URL + '?text=' + encodeURIComponent(text || tr('wa.default-text')), '_blank', 'noopener');
+    if (!text) return;
+    input.value = '';
+    clearReplies();
+    var mine = make('p', 'me');
+    mine.textContent = text;
+    thread.appendChild(mine);
+    reveal(mine);
+    if (busy) return;
+    busy = true;
+    wait(350).then(function () { return say(herGroup([make('p', 'b', 'x.sent')])); }).then(function () { busy = false; return next(); });
+  });
+
+  // Start: once the greeting has arrived, offer the first questions
+  wait(3300).then(next);
 })();
 </script>
 
