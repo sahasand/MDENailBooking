@@ -7,34 +7,41 @@
 <meta name="description" content="¡Hola! Soy Laura. Hago manicure y pedicure en tu hotel, Airbnb o apartamento en Medellín. Escribime por WhatsApp." />
 <!-- One of five design options. Remove this line if this design becomes the home page. -->
 <meta name="robots" content="noindex" />
-<meta name="theme-color" content="#FFF1F4" />
+<meta name="theme-color" content="#D62F5E" />
 
 <!--
   CHAT DESIGN OPTION. All designs are listed on the home page, index.html.
   WhatsApp is Laura's only contact channel, so the page reads as a conversation with her:
-  the visitor's questions on the right, Laura's answers on the left, and the WhatsApp
-  button where the message box would be.
-  Copy comes from the same I18N dictionary as color.html, plus four question lines
-  written for this design. Edit both languages.
+  the visitor's questions on the right, Laura's answers on the left, and the way to
+  write to her where the message box would be.
+
+  Layout: on wide screens the headline sits on the left and stays put while the
+  conversation scrolls on the right. On phones the headline comes first.
+
+  Copy: prices, times and service descriptions come from the same I18N dictionary as
+  color.html. The conversation lines (keys starting with "x.") were written for this
+  design and live only in this file. They state the same facts in shorter messages.
+  Edit both languages.
 -->
 
 <script>document.documentElement.classList.add('js');</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet" />
 
 <style>
   html {
-    --paint: #D62F5E;      /* guayaba: the visitor's bubbles and the buttons */
+    --paint: #D62F5E;      /* guayaba */
+    --paint-dark: #B81F4B;
     --on-paint: #FFFFFF;
     --deep: #47091F;
-    --tint: #FFF1F4;       /* page */
+    --tint: #FFF4F6;       /* the conversation background */
     --wash: #FBD6DE;
-    --bubble: #FFFFFF;     /* Laura's bubbles */
-    --rule: color-mix(in srgb, var(--deep) 14%, transparent);
-    --soft: color-mix(in srgb, var(--deep) 76%, white);
-    scroll-padding-top: 92px;
+    --bubble: #FFFFFF;
+    --rule: color-mix(in srgb, var(--deep) 12%, transparent);
+    --soft: color-mix(in srgb, var(--deep) 72%, white);
+    scroll-padding-top: 96px;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -42,121 +49,161 @@
 
   body {
     margin: 0;
-    background: var(--tint);
+    background: var(--paint);
     color: var(--deep);
     font-family: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
     font-size: 1.0625rem;
-    line-height: 1.5;
+    line-height: 1.45;
     -webkit-font-smoothing: antialiased;
   }
 
   img { display: block; max-width: 100%; }
-  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+  h1, h2, h3, p, ul, ol, figure { margin: 0; }
   ul, ol { padding: 0; list-style: none; }
   a { color: inherit; }
   button { font: inherit; color: inherit; }
   :focus-visible { outline: 3px solid var(--deep); outline-offset: 3px; }
 
-  .thread { max-width: 720px; margin-inline: auto; padding-inline: 16px; }
-
-  /* Header: who you are talking to */
-  .top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--tint) 90%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--rule); }
-  .top-inner { display: flex; align-items: center; gap: 12px; padding-block: 10px; }
-  .avatar { width: 48px; height: 48px; flex: none; border-radius: 50%; overflow: hidden; background: var(--wash); }
-  .avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center 12%; }
-  .who { margin-right: auto; min-width: 0; line-height: 1.2; }
-  .who strong { display: block; font-weight: 800; font-size: 1.15rem; }
-  .who span { display: block; font-size: .9rem; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .lang { display: flex; padding: 2px; border: 2px solid var(--deep); border-radius: 999px; }
-  .lang button { border: 0; border-radius: 999px; background: transparent; padding: 4px 10px; font-size: .85rem; font-weight: 600; cursor: pointer; }
-  .lang button[aria-pressed="true"] { background: var(--deep); color: var(--tint); }
-
-  /* Opening */
-  .hello { padding-block: clamp(36px, 9vw, 72px) 8px; }
-  .hello h1 { font-weight: 800; font-size: clamp(2.9rem, 13vw, 5.4rem); line-height: .94; letter-spacing: -0.035em; text-wrap: balance; }
-  .hello h1 span { display: block; }
-  .hello h1 span + span { color: var(--paint); }
-  .jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
-  .jump a { padding: 8px 16px; border: 2px solid var(--deep); border-radius: 999px; font-weight: 600; text-decoration: none; transition: background-color .15s ease, color .15s ease; }
-  .jump a:hover { background: var(--deep); color: var(--tint); }
-
-  /* Bubbles */
-  .talk { display: grid; gap: 10px; padding-block: 22px; }
-  .talk[id] { padding-top: 40px; }
-  .b {
-    justify-self: start;
-    max-width: min(34rem, 88%);
-    padding: 14px 18px;
-    border-radius: 22px 22px 22px 6px;
-    background: var(--bubble);
-    box-shadow: 0 1px 0 var(--rule);
+  .page { max-width: 1180px; margin-inline: auto; }
+  @media (min-width: 980px) {
+    .page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 540px); gap: 72px; align-items: start; padding-inline: 40px; }
   }
-  .b.me {
+
+  /* The headline side */
+  .side { padding: 22px 20px 56px; color: var(--on-paint); }
+  .side :focus-visible { outline-color: var(--on-paint); }
+  .side-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .wordmark { font-weight: 800; font-size: 1.25rem; letter-spacing: -0.01em; text-decoration: none; }
+  .lang { display: flex; padding: 2px; border: 2px solid var(--on-paint); border-radius: 999px; }
+  .lang button { border: 0; border-radius: 999px; background: transparent; padding: 4px 11px; font-size: .85rem; font-weight: 700; cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: var(--on-paint); color: var(--paint); }
+  .side h1 { margin-top: clamp(28px, 7vw, 44px); font-weight: 800; font-size: clamp(3rem, 14vw, 4.6rem); line-height: .92; letter-spacing: -0.04em; text-wrap: balance; }
+  .side h1 span { display: block; }
+  .lede { margin-top: 18px; max-width: 22em; font-size: 1.25rem; line-height: 1.3; font-weight: 500; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .facts li { padding: 6px 14px; border: 1.5px solid color-mix(in srgb, var(--on-paint) 55%, transparent); border-radius: 999px; font-size: .95rem; }
+  .facts strong { font-weight: 700; }
+  @media (min-width: 980px) {
+    .side { position: sticky; top: 0; display: flex; flex-direction: column; justify-content: center; min-height: 100vh; padding: 36px 0; }
+    .side-top { position: absolute; top: 28px; left: 0; right: 0; }
+    .side h1 { margin-top: 0; font-size: clamp(4rem, 6.4vw, 5.9rem); }
+    .lede { font-size: 1.4rem; }
+  }
+
+  /* The conversation */
+  .chat { position: relative; background: var(--tint); border-radius: 30px 30px 0 0; margin-top: -26px; }
+  @media (min-width: 980px) {
+    .chat { margin-block: 28px; border-radius: 34px; overflow: clip; box-shadow: 0 40px 80px -30px rgba(71, 9, 31, .55); }
+  }
+
+  .top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 12px; padding: 12px 18px; border-radius: 30px 30px 0 0; background: color-mix(in srgb, var(--bubble) 88%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--rule); }
+  .avatar { position: relative; width: 46px; height: 46px; flex: none; }
+  .avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: center 12%; }
+  .avatar::after { content: ""; position: absolute; right: 0; bottom: 0; width: 12px; height: 12px; border: 2.5px solid #fff; border-radius: 50%; background: #2FB565; }
+  .who { min-width: 0; line-height: 1.2; }
+  .who strong { display: block; font-weight: 800; font-size: 1.1rem; }
+  .who span { display: block; font-size: .88rem; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .thread { display: grid; gap: 6px; padding: 20px 14px 26px; }
+  @media (min-width: 560px) { .thread { padding-inline: 22px; } }
+
+  /* A label between topics, like the date line in a chat */
+  .mark { justify-self: center; margin: 22px 0 8px; padding: 4px 14px; border-radius: 999px; background: var(--wash); font-size: .82rem; font-weight: 700; letter-spacing: .02em; }
+
+  /* Laura's side: a small photo, then her messages */
+  .her { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 4px 8px; align-items: end; justify-items: start; margin-top: 4px; }
+  .her > .mini { grid-row: 1 / -1; align-self: end; width: 30px; height: 30px; border-radius: 50%; object-fit: cover; object-position: center 12%; }
+  .her > :not(.mini) { grid-column: 2; }
+  .b {
+    max-width: min(27rem, 100%);
+    padding: 11px 15px;
+    border-radius: 20px;
+    background: var(--bubble);
+    box-shadow: 0 1px 1.5px rgba(71, 9, 31, .1);
+  }
+  .her > .b:last-child, .her > .b.end { border-bottom-left-radius: 6px; }
+  .b strong { font-weight: 700; }
+  .b.num { display: grid; grid-template-columns: auto 1fr; gap: 0 12px; align-items: start; }
+  .b.num::before { content: attr(data-n); display: grid; place-items: center; width: 26px; height: 26px; margin-top: 1px; border-radius: 50%; background: var(--paint); color: var(--on-paint); font-size: .9rem; font-weight: 800; }
+
+  /* The visitor's side */
+  .me {
     justify-self: end;
-    border-radius: 22px 22px 6px 22px;
+    max-width: min(24rem, 86%);
+    margin-top: 14px;
+    padding: 11px 15px;
+    border-radius: 20px 20px 6px 20px;
     background: var(--paint);
     color: var(--on-paint);
-    font-weight: 600;
-    box-shadow: none;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    line-height: 1.4;
   }
-  h2.b { font-size: 1.2rem; line-height: 1.35; }
-  .b.wide { width: 100%; max-width: 100%; }
-  .b.photo { padding: 6px; max-width: min(19rem, 78%); }
-  .b.photo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 17px 17px 17px 3px; }
-  .b.photo figcaption { padding: 8px 10px 6px; font-weight: 600; }
-  .b strong { font-weight: 800; }
-  .b ul { display: grid; gap: 4px; margin-top: 6px; }
-  .b li { display: flex; gap: 8px; }
-  .b li::before { content: "+"; font-weight: 800; color: var(--paint); }
-  .b dl { display: grid; gap: 10px; }
-  .b dt { font-weight: 800; }
+
+  /* Suggested replies */
+  .replies { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+  .replies a { padding: 8px 15px; border: 1.5px solid var(--paint); border-radius: 999px; background: var(--bubble); color: var(--paint-dark); font-weight: 700; font-size: .98rem; text-decoration: none; transition: background-color .15s ease, color .15s ease; }
+  .replies a:hover { background: var(--paint); color: var(--on-paint); }
 
   /* A service, sent as a card */
-  .svc { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; align-items: baseline; }
-  .svc h3 { font-size: 1.3rem; font-weight: 800; line-height: 1.15; }
-  .svc .price { font-size: 1.3rem; font-weight: 800; white-space: nowrap; color: var(--paint); }
-  .svc .price small { font-size: .78rem; font-weight: 600; color: var(--deep); }
-  .svc .desc { grid-column: 1 / -1; color: var(--soft); }
-  .svc .time { font-weight: 600; align-self: center; }
-  .svc .btn { justify-self: end; margin-top: 6px; }
-  .tag { display: inline-block; margin-left: 8px; padding: 1px 10px; border-radius: 999px; background: var(--wash); font-size: .82rem; font-weight: 600; vertical-align: middle; }
+  .card { width: 100%; max-width: 27rem; overflow: hidden; border-radius: 20px; background: var(--bubble); box-shadow: 0 1px 1.5px rgba(71, 9, 31, .1); }
+  .card-main { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px; padding: 12px; }
+  .card-main img { width: 84px; height: 84px; border-radius: 14px; object-fit: cover; }
+  .card h3 { font-size: 1.18rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; }
+  .card .desc { margin-top: 3px; font-size: .95rem; line-height: 1.38; color: var(--soft); }
+  .card-foot { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-top: 1px solid var(--rule); }
+  .time { padding: 3px 10px; border-radius: 999px; background: var(--tint); font-size: .86rem; font-weight: 700; white-space: nowrap; }
+  .price { margin-right: auto; font-size: 1.22rem; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; }
+  .price small { font-size: .74rem; font-weight: 700; color: var(--soft); }
+  .card.top-pick { background: var(--deep); color: #fff; }
+  .card.top-pick .card-main { grid-template-columns: minmax(0, 1fr); }
+  .card.top-pick .desc { color: color-mix(in srgb, #fff 82%, var(--deep)); }
+  .card.top-pick .card-foot { border-top-color: rgba(255, 255, 255, .18); }
+  .card.top-pick .time { background: rgba(255, 255, 255, .14); }
+  .card.top-pick .price small { color: inherit; opacity: .75; }
+  .tag { display: inline-block; margin-bottom: 6px; padding: 2px 10px; border-radius: 999px; background: var(--paint); color: var(--on-paint); font-size: .78rem; font-weight: 700; }
 
-  .steps { counter-reset: paso; }
-  .steps .b { counter-increment: paso; display: grid; grid-template-columns: auto 1fr; gap: 0 14px; }
-  .steps .b::before { content: counter(paso); grid-row: span 2; font-weight: 800; font-size: 2.2rem; line-height: 1; color: var(--paint); }
-  .steps h3 { font-size: 1.15rem; font-weight: 800; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips li { padding: 4px 11px; border-radius: 999px; background: var(--tint); font-size: .9rem; font-weight: 500; }
+
+  .shot { max-width: 15.5rem; padding: 5px; border-radius: 20px; background: var(--bubble); box-shadow: 0 1px 1.5px rgba(71, 9, 31, .1); }
+  .shot img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; border-radius: 16px; }
+  .shot figcaption { padding: 8px 10px 6px; font-weight: 700; }
 
   .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-    padding: 10px 20px; border: 2px solid var(--paint); border-radius: 999px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 9px 18px; border: 0; border-radius: 999px;
     background: var(--paint); color: var(--on-paint);
-    font-weight: 600; line-height: 1.2; text-decoration: none; white-space: nowrap;
-    transition: background-color .15s ease, color .15s ease;
+    font-weight: 700; font-size: .98rem; line-height: 1.2; text-decoration: none; white-space: nowrap;
+    transition: background-color .15s ease;
   }
-  .btn:hover { background: transparent; color: var(--paint); }
-  .btn svg { width: 1.25em; height: 1.25em; flex: none; fill: currentColor; }
-
-  /* One load moment: Laura is typing, then her first message arrives */
-  .typing { display: none; }
-  @media (prefers-reduced-motion: no-preference) {
-    .js .typing { display: flex; gap: 5px; align-items: center; width: 64px; height: 44px; justify-content: center; animation: leave .25s ease 1.3s forwards; }
-    .typing i { width: 8px; height: 8px; border-radius: 50%; background: var(--soft); animation: dot 1s ease-in-out infinite; }
-    .typing i:nth-child(2) { animation-delay: .15s; }
-    .typing i:nth-child(3) { animation-delay: .3s; }
-    .js .first { animation: arrive .45s cubic-bezier(.2,.7,.2,1) 1.45s backwards; }
-    @keyframes dot { 0%, 60%, 100% { transform: translateY(0); opacity: .45; } 30% { transform: translateY(-5px); opacity: 1; } }
-    @keyframes leave { to { opacity: 0; height: 0; padding: 0; margin-bottom: -10px; } }
-    @keyframes arrive { from { opacity: 0; transform: translateY(10px) scale(.97); } }
-    html { scroll-behavior: smooth; }
-  }
+  .btn:hover { background: var(--paint-dark); }
 
   /* Where the message box would be: the way to actually write to her */
-  .compose { position: sticky; bottom: 0; z-index: 20; padding-block: 10px calc(10px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--tint) 90%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-top: 1px solid var(--rule); }
-  .compose .btn { width: 100%; padding: 15px 24px; font-size: 1.1rem; }
-  .compose .btn:hover { background: var(--deep); border-color: var(--deep); color: var(--tint); }
+  .compose { position: sticky; bottom: 0; z-index: 20; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: color-mix(in srgb, var(--bubble) 88%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-top: 1px solid var(--rule); }
+  .compose a { display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 20px; border: 1.5px solid var(--rule); border-radius: 999px; background: var(--bubble); text-decoration: none; transition: border-color .15s ease; }
+  .compose a:hover { border-color: var(--paint); }
+  .compose .field { margin-right: auto; font-weight: 500; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .compose .send { display: grid; place-items: center; width: 46px; height: 46px; flex: none; border-radius: 50%; background: var(--paint); color: var(--on-paint); transition: background-color .15s ease; }
+  .compose a:hover .send { background: var(--paint-dark); }
+  .compose svg { width: 24px; height: 24px; fill: currentColor; }
 
-  .foot { padding-block: 26px 30px; font-size: .92rem; color: var(--soft); display: flex; flex-wrap: wrap; gap: 4px 20px; }
-  .foot a { margin-left: auto; font-weight: 600; }
+  .foot { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 4px 22px 24px; font-size: .88rem; color: var(--soft); }
+  .foot a { margin-left: auto; font-weight: 700; }
+
+  /* One load moment: Laura is typing, then her first messages arrive */
+  .typing { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+    .js .typing { display: flex; gap: 5px; align-items: center; justify-content: center; width: 62px; height: 42px; animation: leave .2s ease 1.2s forwards; }
+    .typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--soft); animation: dot 1s ease-in-out infinite; }
+    .typing i:nth-child(2) { animation-delay: .15s; }
+    .typing i:nth-child(3) { animation-delay: .3s; }
+    .js .arrive { animation: arrive .4s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: calc(1.3s + var(--i, 0) * .55s); }
+    @keyframes dot { 0%, 60%, 100% { transform: translateY(0); opacity: .4; } 30% { transform: translateY(-4px); opacity: 1; } }
+    @keyframes leave { to { opacity: 0; height: 0; padding-block: 0; margin-bottom: -4px; } }
+    @keyframes arrive { from { opacity: 0; transform: translateY(12px) scale(.96); } }
+  }
 </style>
 </head>
 <body>
@@ -165,146 +212,207 @@
   <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-1 1.1-.2.2-.4.2-.7.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6.1-.1.3-.4.4-.5.1-.2.2-.3.3-.5.1-.2.1-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.4c1.4.8 3 1.2 4.7 1.2C17.5 21.8 22 17.3 22 11.8 22 6.3 17.5 2 12 2z"/></symbol>
 </svg>
 
-<header class="top">
-  <div class="thread top-inner">
-    <div class="avatar"><img src="laura-nails.webp" width="768" height="1365" alt="" decoding="async" /></div>
-    <p class="who"><strong>Laura Nails</strong><span data-i18n="hero.eyebrow">Manicure y pedicure a domicilio en Medellín.</span></p>
-    <div class="lang" role="group" aria-label="Idioma / Language">
-      <button type="button" class="lang-btn" data-lang="es" data-i18n-aria="lang.es-aria" aria-label="Cambiar a español" aria-pressed="true">ES</button>
-      <button type="button" class="lang-btn" data-lang="en" data-i18n-aria="lang.en-aria" aria-label="Cambiar a inglés" aria-pressed="false">EN</button>
+<div class="page">
+
+  <header class="side">
+    <div class="side-top">
+      <a class="wordmark" href="#main">Laura Nails</a>
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" class="lang-btn" data-lang="es" data-i18n-aria="lang.es-aria" aria-label="Cambiar a español" aria-pressed="true">ES</button>
+        <button type="button" class="lang-btn" data-lang="en" data-i18n-aria="lang.en-aria" aria-label="Cambiar a inglés" aria-pressed="false">EN</button>
+      </div>
     </div>
-  </div>
-</header>
-
-<main class="thread" id="main">
-
-  <section class="hello">
     <h1><span data-i18n="hero.title">Uñas bonitas,</span><span data-i18n="hero.title-accent">donde vos estés</span></h1>
-    <nav class="jump" data-i18n-aria="nav.aria" aria-label="Secciones">
-      <a href="#services" data-i18n="nav.services">Servicios</a>
-      <a href="#about" data-i18n="nav.about">Sobre mí</a>
-      <a href="#how" data-i18n="nav.how">Cómo funciona</a>
-      <a href="#faq" data-i18n="nav.faq">Preguntas</a>
-    </nav>
-  </section>
+    <p class="lede" data-i18n="hero.eyebrow">Manicure y pedicure a domicilio en Medellín.</p>
+    <ul class="facts">
+      <li><strong>100%</strong> <span data-i18n="hero.stat-1-l">a domicilio</span></li>
+      <li><strong data-i18n="hero.stat-2-n">45 a 75 min</strong> <span data-i18n="hero.stat-2-l">por servicio</span></li>
+      <li><strong>ES + EN</strong> <span data-i18n="hero.stat-3-l">con ayudita de Translate</span></li>
+    </ul>
+  </header>
 
-  <section class="talk">
-    <div class="b typing" aria-hidden="true"><i></i><i></i><i></i></div>
-    <p class="b first" data-i18n="hero.sub">¡Hola! Soy Laura, paisa de toda la vida. Voy a tu hotel, Airbnb o apartamento para que te relajés tranqui y salgás de Medellín con las uñas hermosas.</p>
-  </section>
+  <main class="chat" id="main">
 
-  <section class="talk" id="services">
-    <h2 class="b me" data-i18n="x.ask-services">¿Qué hacés y cuánto cuesta?</h2>
-    <p class="b" data-i18n="services.sub">El desplazamiento corre por mi cuenta dentro de Poblado, Laureles y Envigado. Llevo todo lo que necesitamos y nos tomamos el tiempo. Sin afanes.</p>
-
-    <article class="b wide svc">
-      <h3 id="svc-1-name" data-i18n="svc-1.name">Manicure Clásico</h3>
-      <p class="price"><span data-i18n="svc-1.price">$45.000</span> <small>COP</small></p>
-      <p class="desc" data-i18n="svc-1.desc">Limado, cutículas, masajito en las manos y el color que más te guste. Clásico por algo.</p>
-      <p class="time" data-i18n="svc-1.time">45 min</p>
-      <a class="btn" id="svc-1-book" aria-labelledby="svc-1-book svc-1-name" href="https://wa.me/573006159715" data-wa data-wa-text-key="svc-1.prefill" target="_blank" rel="noopener noreferrer" data-i18n="services.book">Reservar</a>
-    </article>
-    <article class="b wide svc">
-      <h3 id="svc-2-name" data-i18n="svc-2.name">Manicure en Gel</h3>
-      <p class="price"><span data-i18n="svc-2.price">$65.000</span> <small>COP</small></p>
-      <p class="desc" data-i18n="svc-2.desc">Esmalte en gel que dura entre dos y tres semanas sin saltarse. La misma atención del clásico, con brillo que se queda.</p>
-      <p class="time" data-i18n="svc-2.time">60 min</p>
-      <a class="btn" id="svc-2-book" aria-labelledby="svc-2-book svc-2-name" href="https://wa.me/573006159715" data-wa data-wa-text-key="svc-2.prefill" target="_blank" rel="noopener noreferrer" data-i18n="services.book">Reservar</a>
-    </article>
-    <article class="b wide svc">
-      <h3 id="svc-3-name" data-i18n="svc-3.name">Pedicure Deluxe</h3>
-      <p class="price"><span data-i18n="svc-3.price">$75.000</span> <small>COP</small></p>
-      <p class="desc" data-i18n="svc-3.desc">Remojo, exfoliación, durezas, masaje rico y esmalte. Esta es la que la gente vuelve a pedir.</p>
-      <p class="time" data-i18n="svc-3.time">75 min</p>
-      <a class="btn" id="svc-3-book" aria-labelledby="svc-3-book svc-3-name" href="https://wa.me/573006159715" data-wa data-wa-text-key="svc-3.prefill" target="_blank" rel="noopener noreferrer" data-i18n="services.book">Reservar</a>
-    </article>
-    <article class="b wide svc">
-      <h3><span id="svc-4-name" data-i18n="svc-4.name">Combo Mani + Pedi</span><span class="tag" data-i18n="svc-4.tag">Más pedido</span></h3>
-      <p class="price"><span data-i18n="svc-4.price">$110.000</span> <small>COP</small></p>
-      <p class="desc" data-i18n="svc-4.desc">Manicure y pedicure completos. Ahorrás $10.000 COP.</p>
-      <p class="time" data-i18n="svc-4.time">2 horas</p>
-      <a class="btn" id="svc-4-book" aria-labelledby="svc-4-book svc-4-name" href="https://wa.me/573006159715" data-wa data-wa-text-key="svc-4.prefill" target="_blank" rel="noopener noreferrer" data-i18n="services.book">Reservar</a>
-    </article>
-
-    <div class="b">
-      <p><strong data-i18n="addons.title">Sumale extras</strong></p>
-      <p data-i18n="addons.intro">Agregalos a cualquier servicio.</p>
-      <ul>
-        <li data-i18n="addons.1">Decoración (por uña)</li>
-        <li data-i18n="addons.2">Puntas francesas</li>
-        <li data-i18n="addons.3">Retiro de gel</li>
-        <li data-i18n="addons.4">Tiempo extra de masaje (15 min)</li>
-      </ul>
+    <div class="top">
+      <div class="avatar"><img src="laura-nails.webp" width="768" height="1365" alt="" decoding="async" /></div>
+      <p class="who"><strong>Laura</strong><span data-i18n="x.status">Suelo responder en pocos minutos</span></p>
     </div>
-    <dl class="b">
-      <div><dt data-i18n="pricing.note-pago-label">Pago</dt><dd data-i18n="pricing.note-pago-value">Efectivo en pesos, Nequi, Daviplata o Wise (USD).</dd></div>
-      <div><dt data-i18n="pricing.note-travel-label">Desplazamiento</dt><dd data-i18n="pricing.note-travel-value">Incluido en Poblado, Laureles y Envigado. Otros barrios, una platica pequeña.</dd></div>
-      <div><dt data-i18n="pricing.note-usd-label">Conversión USD</dt><dd data-i18n="pricing.note-usd-value">Aproximada a 4.000 COP por USD. La tasa al pagar puede variar.</dd></div>
-    </dl>
-    <div class="b">
-      <p><strong data-i18n="group.eyebrow">¿En grupo?</strong> <span data-i18n="group.text">¿Vienen varias? Te armo un plan personalizado para el grupo.</span></p>
-      <p style="margin-top:10px"><a class="btn" href="https://wa.me/573006159715" data-wa data-wa-text-key="group.prefill" target="_blank" rel="noopener noreferrer" data-i18n="group.cta">Pedir tarifa de grupo</a></p>
+
+    <div class="thread">
+
+      <div class="her">
+        <img class="mini" src="laura-nails.webp" width="768" height="1365" alt="" decoding="async" />
+        <div class="b typing" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p class="b arrive" style="--i:0" data-i18n="x.hi1">¡Hola! Soy Laura, paisa de toda la vida.</p>
+        <p class="b arrive" style="--i:1" data-i18n="x.hi2">Hago manicure y pedicure a domicilio. Voy a tu hotel, Airbnb o apartamento en Medellín.</p>
+        <p class="b arrive" style="--i:2" data-i18n="x.hi3">¿Qué querés saber?</p>
+      </div>
+      <nav class="replies arrive" style="--i:3" data-i18n-aria="nav.aria" aria-label="Secciones">
+        <a href="#services" data-i18n="nav.services">Servicios</a>
+        <a href="#about" data-i18n="nav.about">Sobre mí</a>
+        <a href="#how" data-i18n="nav.how">Cómo funciona</a>
+        <a href="#faq" data-i18n="nav.faq">Preguntas</a>
+      </nav>
+
+      <!-- SERVICES -->
+      <p class="mark" id="services" data-i18n="nav.services">Servicios</p>
+      <h2 class="me" data-i18n="x.ask-services">¿Qué hacés y cuánto cuesta?</h2>
+      <div class="her">
+        <img class="mini" src="laura-nails.webp" width="768" height="1365" alt="" loading="lazy" decoding="async" />
+        <p class="b" data-i18n="x.svc-intro">Esto es lo que hago. Los precios van en pesos colombianos.</p>
+
+        <article class="card">
+          <div class="card-main">
+            <img src="service-manicure.jpg" alt="" loading="lazy" decoding="async" />
+            <div>
+              <h3 id="svc-1-name" data-i18n="svc-1.name">Manicure Clásico</h3>
+              <p class="desc" data-i18n="svc-1.desc">Limado, cutículas, masajito en las manos y el color que más te guste. Clásico por algo.</p>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span class="time" data-i18n="svc-1.time">45 min</span>
+            <p class="price"><span data-i18n="svc-1.price">$45.000</span> <small>COP</small></p>
+            <a class="btn" id="svc-1-book" aria-labelledby="svc-1-book svc-1-name" href="https://wa.me/573006159715" data-wa data-wa-text-key="svc-1.prefill" target="_blank" rel="noopener noreferrer" data-i18n="services.book">Reservar</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-main">
+            <img src="service-gel.jpg" alt="" loading="lazy" decoding="async" />
+            <div>
+              <h3 id="svc-2-name" data-i18n="svc-2.name">Manicure en Gel</h3>
+              <p class="desc" data-i18n="svc-2.desc">Esmalte en gel que dura entre dos y tres semanas sin saltarse. La misma atención del clásico, con brillo que se queda.</p>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span class="time" data-i18n="svc-2.time">60 min</span>
+            <p class="price"><span data-i18n="svc-2.price">$65.000</span> <small>COP</small></p>
+            <a class="btn" id="svc-2-book" aria-labelledby="svc-2-book svc-2-name" href="https://wa.me/573006159715" data-wa data-wa-text-key="svc-2.prefill" target="_blank" rel="noopener noreferrer" data-i18n="services.book">Reservar</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-main">
+            <img src="service-pedicure.jpg" alt="" loading="lazy" decoding="async" />
+            <div>
+              <h3 id="svc-3-name" data-i18n="svc-3.name">Pedicure Deluxe</h3>
+              <p class="desc" data-i18n="svc-3.desc">Remojo, exfoliación, durezas, masaje rico y esmalte. Esta es la que la gente vuelve a pedir.</p>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span class="time" data-i18n="svc-3.time">75 min</span>
+            <p class="price"><span data-i18n="svc-3.price">$75.000</span> <small>COP</small></p>
+            <a class="btn" id="svc-3-book" aria-labelledby="svc-3-book svc-3-name" href="https://wa.me/573006159715" data-wa data-wa-text-key="svc-3.prefill" target="_blank" rel="noopener noreferrer" data-i18n="services.book">Reservar</a>
+          </div>
+        </article>
+        <article class="card top-pick">
+          <div class="card-main">
+            <div>
+              <span class="tag" data-i18n="svc-4.tag">Más pedido</span>
+              <h3 id="svc-4-name" data-i18n="svc-4.name">Combo Mani + Pedi</h3>
+              <p class="desc" data-i18n="svc-4.desc">Manicure y pedicure completos. Ahorrás $10.000 COP.</p>
+            </div>
+          </div>
+          <div class="card-foot">
+            <span class="time" data-i18n="svc-4.time">2 horas</span>
+            <p class="price"><span data-i18n="svc-4.price">$110.000</span> <small>COP</small></p>
+            <a class="btn" id="svc-4-book" aria-labelledby="svc-4-book svc-4-name" href="https://wa.me/573006159715" data-wa data-wa-text-key="svc-4.prefill" target="_blank" rel="noopener noreferrer" data-i18n="services.book">Reservar</a>
+          </div>
+        </article>
+
+        <p class="b end" data-i18n="x.extras">A cualquiera le podés sumar extras: decoración por uña, puntas francesas, retiro de gel o 15 minutos más de masaje.</p>
+      </div>
+
+      <h3 class="me" data-i18n="x.ask-travel">¿Cobrás el desplazamiento?</h3>
+      <div class="her">
+        <img class="mini" src="laura-nails.webp" width="768" height="1365" alt="" loading="lazy" decoding="async" />
+        <p class="b" data-i18n="x.travel">En Poblado, Laureles y Envigado va incluido. Para otros barrios es una platica pequeña.</p>
+      </div>
+
+      <h3 class="me" data-i18n="x.ask-pay">¿Y cómo te pago?</h3>
+      <div class="her">
+        <img class="mini" src="laura-nails.webp" width="768" height="1365" alt="" loading="lazy" decoding="async" />
+        <p class="b" data-i18n="faq.a5">Lo más fácil es efectivo en pesos. También recibo Nequi, Daviplata y transferencias internacionales por Wise. Todavía no tengo datáfono, ¡disculpame!</p>
+        <p class="b" data-i18n="x.pay2">Si pagás en dólares, calculo más o menos 4.000 pesos por dólar. La tasa del día puede variar.</p>
+      </div>
+
+      <h3 class="me" data-i18n="x.ask-group">Somos varias, ¿podés atendernos a todas?</h3>
+      <div class="her">
+        <img class="mini" src="laura-nails.webp" width="768" height="1365" alt="" loading="lazy" decoding="async" />
+        <p class="b" data-i18n="faq.a6">¡Claro que sí, me encantan! Puedo atender hasta 3 o 4 personas seguidas en el mismo lugar. Decime cuántas son y a qué hora, y armo un plan para el grupo.</p>
+        <a class="btn" href="https://wa.me/573006159715" data-wa data-wa-text-key="group.prefill" target="_blank" rel="noopener noreferrer" data-i18n="group.cta">Pedir tarifa de grupo</a>
+      </div>
+
+      <!-- ABOUT -->
+      <p class="mark" id="about" data-i18n="nav.about">Sobre mí</p>
+      <h2 class="me" data-i18n="x.ask-about">¿Y vos quién sos?</h2>
+      <div class="her">
+        <img class="mini" src="laura-nails.webp" width="768" height="1365" alt="" loading="lazy" decoding="async" />
+        <figure class="shot">
+          <img src="laura-abtme.webp" width="1086" height="1448" data-i18n-alt="about.alt" alt="Laura en su estudio en Medellín" loading="lazy" decoding="async" />
+          <figcaption data-i18n="about.quote">¡Me encanta lo que hago!</figcaption>
+        </figure>
+        <p class="b" data-i18n="x.about1">Soy paisa, nacida y criada en Medellín. Nunca he vivido en otro lado.</p>
+        <p class="b" data-i18n="x.about2">Aprendí a hacer uñas acá y llevo dos años haciéndoselas a mis amigas, a mis vecinas y a mi mamá. Ahora también a la gente que viene de visita.</p>
+        <p class="b" data-i18n="x.about3">Sé cómo es estar de viaje. Lo último que querés es buscar un salón o pelearte con el español. Por eso llevo todo: instrumentos, esmaltes, lámpara de gel y toallas. Vos te sentás y escogés el color.</p>
+        <div class="b">
+          <ul class="chips">
+            <li data-i18n="about.chip-1">Capacitada en serio</li>
+            <li data-i18n="about.chip-2">Instrumentos limpios, siempre</li>
+            <li data-i18n="about.chip-3">Esmaltes que me encantan</li>
+            <li data-i18n="about.chip-4">Horarios flexibles</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- HOW -->
+      <p class="mark" id="how" data-i18n="nav.how">Cómo funciona</p>
+      <h2 class="me" data-i18n="x.ask-how">¿Cómo funciona?</h2>
+      <div class="her">
+        <img class="mini" src="laura-nails.webp" width="768" height="1365" alt="" loading="lazy" decoding="async" />
+        <p class="b num" data-n="1"><span data-i18n="x.how1">Me escribís y me contás dónde te estás quedando y a qué hora te sirve. Suelo responder en pocos minutos.</span></p>
+        <p class="b num" data-n="2"><span data-i18n="x.how2">Llego con todo: lámpara, esmaltes, toallas e instrumentos. Vos no tenés que preparar nada.</span></p>
+        <p class="b num" data-n="3"><span data-i18n="x.how3">Quedás con las uñas divinas. Después te escribo para saber si quedaste feliz.</span></p>
+      </div>
+
+      <!-- FAQ -->
+      <p class="mark" id="faq" data-i18n="nav.faq">Preguntas</p>
+      <h2 class="me" data-i18n="x.ask-more">Tengo un par de preguntas más</h2>
+      <div class="her">
+        <img class="mini" src="laura-nails.webp" width="768" height="1365" alt="" loading="lazy" decoding="async" />
+        <p class="b" data-i18n="x.more">Dale, preguntá tranqui.</p>
+      </div>
+      <h3 class="me" data-i18n="faq.q1">¿Con cuánto tiempo de anticipación reservo?</h3>
+      <div class="her"><img class="mini" src="laura-nails.webp" width="768" height="1365" alt="" loading="lazy" decoding="async" /><p class="b" data-i18n="faq.a1">Las tardes entre semana suelen estar tranquilas, muchas veces te puedo atender el mismo día o el día anterior. Los fines de semana y los domingos antes de un vuelo se llenan rápido, así que para esos cupos mejor reservá con 2 o 3 días.</p></div>
+      <h3 class="me" data-i18n="faq.q2">¿Es seguro que alguien venga a mi Airbnb?</h3>
+      <div class="her"><img class="mini" src="laura-nails.webp" width="768" height="1365" alt="" loading="lazy" decoding="async" /><p class="b" data-i18n="faq.a2">Te entiendo perfecto, es una pregunta justa. Si querés, te mando una foto de mi cédula antes de ir, o nos vemos en la portería y subimos juntas. Los anfitriones y porteros acá ya están acostumbrados. En Medellín es supercomún que alguien venga a la casa para servicios de belleza.</p></div>
+      <h3 class="me" data-i18n="faq.q3">¿Qué idiomas hablás?</h3>
+      <div class="her"><img class="mini" src="laura-nails.webp" width="768" height="1365" alt="" loading="lazy" decoding="async" /><p class="b" data-i18n="faq.a3">El español es mi idioma de siempre. El inglés lo estoy aprendiendo (despacito pero con ganas), así que para los detalles, Google Translate y yo somos un buen equipo. Escribime tranqui en el idioma que más fácil te quede, nos entendemos.</p></div>
+      <h3 class="me" data-i18n="faq.q4">¿Hacés decoración de uñas o solo esmalte básico?</h3>
+      <div class="her"><img class="mini" src="laura-nails.webp" width="768" height="1365" alt="" loading="lazy" decoding="async" /><p class="b" data-i18n="faq.a4">Cosas sencillas como puntas francesas, una uña de acento o líneas básicas, sí, todo bien. Para algo muy elaborado (3D, arte superdetallado), te digo de frente y te recomiendo a una amiga que se dedica a eso.</p></div>
+      <h3 class="me" data-i18n="faq.q7">¿Qué pasa si se me salta el esmalte después?</h3>
+      <div class="her"><img class="mini" src="laura-nails.webp" width="768" height="1365" alt="" loading="lazy" decoding="async" /><p class="b" data-i18n="faq.a7">Si el manicure en gel se te salta dentro de los primeros 5 días, mandame una foto y voy a arreglártelo sin costo. El esmalte normal no tiene la misma garantía porque no está hecho para durar tanto, pero siempre te digo de frente cuál te sirve mejor para la semana que tenés planeada.</p></div>
+
+      <div class="her" style="margin-top:18px">
+        <img class="mini" src="laura-nails.webp" width="768" height="1365" alt="" loading="lazy" decoding="async" />
+        <p class="b" data-i18n="x.bye">Cuando quieras, escribime y buscamos un momento que te quede bien. Suelo responder en menos de 15 minutos.</p>
+      </div>
+
     </div>
-  </section>
 
-  <section class="talk" id="about">
-    <h2 class="b me" data-i18n="x.ask-about">¿Y vos quién sos?</h2>
-    <figure class="b photo">
-      <img src="laura-abtme.webp" width="1086" height="1448" data-i18n-alt="about.alt" alt="Laura en su estudio en Medellín" loading="lazy" decoding="async" />
-      <figcaption data-i18n="about.quote">¡Me encanta lo que hago!</figcaption>
-    </figure>
-    <p class="b" data-i18n="about.p1">Soy Laura. Paisa, nacida y criada en Medellín, nunca he vivido en otro lado. Aprendí a hacer uñas acá en la ciudad y llevo dos años haciéndoselas a mis amigas, mis vecinas y a mi mamá. Ahora también se las hago a la gente que viene a visitar.</p>
-    <p class="b" data-i18n="about.p2">Sé cómo es cuando uno está de viaje. Lo último que querés es buscar un salón o pelearte con el español para pedir lo que querés. Por eso te lo llevo todo a tu lugar. Instrumentos, esmaltes, lámpara de gel, toallas. Vos te sentás y escogés el color.</p>
-    <div class="b">
-      <ul>
-        <li data-i18n="about.chip-1">Capacitada en serio</li>
-        <li data-i18n="about.chip-2">Instrumentos limpios, siempre</li>
-        <li data-i18n="about.chip-3">Esmaltes que me encantan</li>
-        <li data-i18n="about.chip-4">Horarios flexibles</li>
-      </ul>
+    <footer class="foot">
+      <p data-i18n="footer.tagline">Manicure y pedicure a domicilio en Medellín, Colombia.</p>
+      <p>© 2026 Laura Nails</p>
+      <a href="index.html" data-i18n="x.all">Ver todos los diseños</a>
+    </footer>
+
+    <div class="compose">
+      <a href="https://wa.me/573006159715" data-wa target="_blank" rel="noopener noreferrer">
+        <span class="field" data-i18n="x.compose">Escribile a Laura por WhatsApp</span>
+        <span class="send" aria-hidden="true"><svg><use href="#i-wa"/></svg></span>
+      </a>
     </div>
-  </section>
 
-  <section class="talk steps" id="how">
-    <h2 class="b me" data-i18n="x.ask-how">¿Cómo funciona?</h2>
-    <p class="b" style="display:block"><strong data-i18n="how.title">Tres pasos fáciles</strong>. <span data-i18n="how.sub">Ningún afán. Cero filas.</span></p>
-    <div class="b"><h3 data-i18n="how.s1-t">Escribime</h3><p data-i18n="how.s1-d">Contame dónde te estás quedando y a qué hora querés vernos. Suelo responder en pocos minutos.</p></div>
-    <div class="b"><h3 data-i18n="how.s2-t">Voy a vos</h3><p data-i18n="how.s2-d">Llego con todo. Lámpara, esmaltes, toallas, instrumentos. Vos no tenés que preparar nada.</p></div>
-    <div class="b"><h3 data-i18n="how.s3-t">Listo, uñas divinas</h3><p data-i18n="how.s3-d">Uñas bonitas y una tarde tranqui. Después te escribo para asegurarme de que quedaste feliz.</p></div>
-  </section>
+  </main>
 
-  <section class="talk" id="faq">
-    <h2 class="b me" data-i18n="x.ask-more">Tengo más preguntas</h2>
-    <p class="b" data-i18n="faq.title">Lo que la gente me pregunta</p>
-    <h3 class="b me" data-i18n="faq.q1">¿Con cuánto tiempo de anticipación reservo?</h3><p class="b" data-i18n="faq.a1">Las tardes entre semana suelen estar tranquilas, muchas veces te puedo atender el mismo día o el día anterior. Los fines de semana y los domingos antes de un vuelo se llenan rápido, así que para esos cupos mejor reservá con 2 o 3 días.</p>
-    <h3 class="b me" data-i18n="faq.q2">¿Es seguro que alguien venga a mi Airbnb?</h3><p class="b" data-i18n="faq.a2">Te entiendo perfecto, es una pregunta justa. Si querés, te mando una foto de mi cédula antes de ir, o nos vemos en la portería y subimos juntas. Los anfitriones y porteros acá ya están acostumbrados. En Medellín es supercomún que alguien venga a la casa para servicios de belleza.</p>
-    <h3 class="b me" data-i18n="faq.q3">¿Qué idiomas hablás?</h3><p class="b" data-i18n="faq.a3">El español es mi idioma de siempre. El inglés lo estoy aprendiendo (despacito pero con ganas), así que para los detalles, Google Translate y yo somos un buen equipo. Escribime tranqui en el idioma que más fácil te quede, nos entendemos.</p>
-    <h3 class="b me" data-i18n="faq.q4">¿Hacés decoración de uñas o solo esmalte básico?</h3><p class="b" data-i18n="faq.a4">Cosas sencillas como puntas francesas, una uña de acento o líneas básicas, sí, todo bien. Para algo muy elaborado (3D, arte superdetallado), te digo de frente y te recomiendo a una amiga que se dedica a eso.</p>
-    <h3 class="b me" data-i18n="faq.q5">¿Cómo te pago?</h3><p class="b" data-i18n="faq.a5">Lo más fácil es efectivo en pesos. También recibo Nequi, Daviplata y transferencias internacionales por Wise. Todavía no tengo datáfono, ¡disculpame!</p>
-    <h3 class="b me" data-i18n="faq.q6">¿Puedo reservar para un grupo? (despedida, amigas de visita)</h3><p class="b" data-i18n="faq.a6">¡Claro que sí, me encantan! Puedo atender hasta 3 o 4 personas seguidas en el mismo lugar. Decime cuántas son y a qué hora, y armo un plan para el grupo.</p>
-    <h3 class="b me" data-i18n="faq.q7">¿Qué pasa si se me salta el esmalte después?</h3><p class="b" data-i18n="faq.a7">Si el manicure en gel se te salta dentro de los primeros 5 días, mandame una foto y voy a arreglártelo sin costo. El esmalte normal no tiene la misma garantía porque no está hecho para durar tanto, pero siempre te digo de frente cuál te sirve mejor para la semana que tenés planeada.</p>
-  </section>
-
-  <section class="talk">
-    <p class="b" data-i18n="cta.sub">Mandame un WhatsApp y buscamos un momento que te quede bien. Suelo responder en menos de 15 minutos.</p>
-    <p class="b" data-i18n="cta.area">Voy a Poblado, Laureles y Envigado.</p>
-  </section>
-
-  <footer class="foot">
-    <p data-i18n="footer.tagline">Manicure y pedicure a domicilio en Medellín, Colombia.</p>
-    <p>© 2026 Laura Nails</p>
-    <a href="index.html" data-i18n="x.all">Ver todos los diseños</a>
-  </footer>
-
-</main>
-
-<div class="compose">
-  <div class="thread">
-    <a class="btn" href="https://wa.me/573006159715" data-wa target="_blank" rel="noopener noreferrer">
-      <svg aria-hidden="true"><use href="#i-wa"/></svg>
-      <span data-i18n="cta.btn">Escribime por WhatsApp</span>
-    </a>
-  </div>
 </div>
 
 <script>
@@ -438,6 +546,7 @@
       'cta.area': 'Voy a Poblado, Laureles y Envigado.',
 
       'footer.tagline': 'Manicure y pedicure a domicilio en Medellín, Colombia.',
+      'footer.all': 'Ver todos los diseños',
 
       'wa.default-text': '¡Hola Laura! Vi tu sitio web.'
     },
@@ -564,22 +673,72 @@
       'cta.area': 'I come to Poblado, Laureles, and Envigado.',
 
       'footer.tagline': 'Mani and pedi at your place in Medellín, Colombia.',
+      'footer.all': 'See all designs',
 
       'wa.default-text': 'Hi Laura! I saw your website.'
     }
   };
 
-  // Lines only this design uses: the visitor's side of the conversation
-  I18N.es['x.ask-services'] = '¿Qué hacés y cuánto cuesta?';
-  I18N.en['x.ask-services'] = 'What do you do, and how much is it?';
-  I18N.es['x.ask-about'] = '¿Y vos quién sos?';
-  I18N.en['x.ask-about'] = 'And who are you?';
-  I18N.es['x.ask-how'] = '¿Cómo funciona?';
-  I18N.en['x.ask-how'] = 'How does it work?';
-  I18N.es['x.ask-more'] = 'Tengo más preguntas';
-  I18N.en['x.ask-more'] = 'I have more questions';
-  I18N.es['x.all'] = 'Ver todos los diseños';
-  I18N.en['x.all'] = 'See all designs';
+  // The conversation lines, written for this design. Same facts as the rest of the site.
+  var CHAT = {
+    es: {
+      'x.status': 'Suelo responder en pocos minutos',
+      'x.hi1': '¡Hola! Soy Laura, paisa de toda la vida.',
+      'x.hi2': 'Hago manicure y pedicure a domicilio. Voy a tu hotel, Airbnb o apartamento en Medellín.',
+      'x.hi3': '¿Qué querés saber?',
+      'x.ask-services': '¿Qué hacés y cuánto cuesta?',
+      'x.svc-intro': 'Esto es lo que hago. Los precios van en pesos colombianos.',
+      'x.extras': 'A cualquiera le podés sumar extras: decoración por uña, puntas francesas, retiro de gel o 15 minutos más de masaje.',
+      'x.ask-travel': '¿Cobrás el desplazamiento?',
+      'x.travel': 'En Poblado, Laureles y Envigado va incluido. Para otros barrios es una platica pequeña.',
+      'x.ask-pay': '¿Y cómo te pago?',
+      'x.pay2': 'Si pagás en dólares, calculo más o menos 4.000 pesos por dólar. La tasa del día puede variar.',
+      'x.ask-group': 'Somos varias, ¿podés atendernos a todas?',
+      'x.ask-about': '¿Y vos quién sos?',
+      'x.about1': 'Soy paisa, nacida y criada en Medellín. Nunca he vivido en otro lado.',
+      'x.about2': 'Aprendí a hacer uñas acá y llevo dos años haciéndoselas a mis amigas, a mis vecinas y a mi mamá. Ahora también a la gente que viene de visita.',
+      'x.about3': 'Sé cómo es estar de viaje. Lo último que querés es buscar un salón o pelearte con el español. Por eso llevo todo: instrumentos, esmaltes, lámpara de gel y toallas. Vos te sentás y escogés el color.',
+      'x.ask-how': '¿Cómo funciona?',
+      'x.how1': 'Me escribís y me contás dónde te estás quedando y a qué hora te sirve. Suelo responder en pocos minutos.',
+      'x.how2': 'Llego con todo: lámpara, esmaltes, toallas e instrumentos. Vos no tenés que preparar nada.',
+      'x.how3': 'Quedás con las uñas divinas. Después te escribo para saber si quedaste feliz.',
+      'x.ask-more': 'Tengo un par de preguntas más',
+      'x.more': 'Dale, preguntá tranqui.',
+      'x.bye': 'Cuando quieras, escribime y buscamos un momento que te quede bien. Suelo responder en menos de 15 minutos.',
+      'x.compose': 'Escribile a Laura por WhatsApp',
+      'x.all': 'Ver todos los diseños'
+    },
+    en: {
+      'x.status': 'I usually reply in a few minutes',
+      'x.hi1': "Hola! I'm Laura, born and raised in Medellín.",
+      'x.hi2': 'I do manicures and pedicures at your place. I come to your hotel, Airbnb or apartment in Medellín.',
+      'x.hi3': 'What would you like to know?',
+      'x.ask-services': 'What do you do, and how much is it?',
+      'x.svc-intro': "Here's what I do. Prices are in Colombian pesos.",
+      'x.extras': 'You can add extras to any of them: nail art per nail, French tips, gel removal or 15 more minutes of massage.',
+      'x.ask-travel': 'Do you charge for travel?',
+      'x.travel': "It's included in Poblado, Laureles and Envigado. For other areas there's a small fee.",
+      'x.ask-pay': 'And how do I pay you?',
+      'x.pay2': 'If you pay in dollars, I work with about 4,000 pesos per dollar. The rate on the day may vary.',
+      'x.ask-group': 'There are a few of us. Can you do all of us?',
+      'x.ask-about': 'And who are you?',
+      'x.about1': "I'm paisa, born and raised in Medellín. I've never lived anywhere else.",
+      'x.about2': "I learned nails here and I've been doing them for two years, for my friends, my neighbors and my mom. Now for people visiting the city too.",
+      'x.about3': 'I know what traveling is like. The last thing you want is to hunt for a salon or struggle to ask for what you want in Spanish. So I bring everything: tools, polishes, gel lamp and towels. You sit down and pick a color.',
+      'x.ask-how': 'How does it work?',
+      'x.how1': "You message me and tell me where you're staying and what time works. I usually reply in a few minutes.",
+      'x.how2': "I show up with everything: lamp, polishes, towels and tools. You don't have to set up a thing.",
+      'x.how3': "You end up with pretty nails. I'll message you after to make sure you're happy.",
+      'x.ask-more': 'I have a couple more questions',
+      'x.more': 'Sure, ask away.',
+      'x.bye': "Whenever you like, message me and we'll find a time that works. I usually answer within 15 minutes.",
+      'x.compose': 'Message Laura on WhatsApp',
+      'x.all': 'See all designs'
+    }
+  };
+  Object.keys(CHAT).forEach(function (lang) {
+    Object.keys(CHAT[lang]).forEach(function (key) { I18N[lang][key] = CHAT[lang][key]; });
+  });
 
   function setLang(lang) {
     if (!I18N[lang]) return;
