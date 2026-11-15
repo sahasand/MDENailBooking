@@ -8,12 +8,16 @@ Single-file static marketing site for "Laura Nails" — in-home manicures/pedicu
 
 Tracked files at the root:
 
-- `index.html` — the entire live site (HTML + inline CSS in `<style>` + inline JS in `<script>`). "Pick your polish" design: a saturated color field, sign-painter headline, photos cropped to nail shapes, and a five-shade picker that repaints the whole page.
+- `index.html` — the home page. Since 2026-11-15 it is a showcase: a neutral page with a live thumbnail and link for each of the five designs (`noindex`). The user chose this over keeping one design at the main address. To make a design the home page again, rename it to `index.html` and delete the showcase.
+- `color.html` — the design that was live until then (HTML + inline CSS in `<style>` + inline JS in `<script>`). "Pick your polish" design: a saturated color field, sign-painter headline, photos cropped to nail shapes, and a five-shade picker that repaints the whole page.
 - `zine.html` — the previous live design (maximalist "Tropical Sunset" art-zine: collage hero, marquees, spinning stamp). Kept as a backup for comparison and rollback.
 - `classic.html` — the earliest restrained editorial version, also kept as a backup.
-- The three designs share no CSS, fonts, or class names. Don't propagate edits between them unless asked.
+- `3d.html` — design option (`noindex`). Light page with five lacquered 3D nails drawn with three.js (loaded from the jsDelivr CDN). The nails rearrange per section (`data-pose` on each section), tilt toward the pointer, and tapping one sets the page shade. Shares the `shade` and `lang` localStorage keys with `color.html`.
+- `chat.html` — design option (`noindex`). The page reads as a conversation: visitor questions right, Laura's answers left, WhatsApp button where the message box would be. Its four visitor lines (`x.ask-*`) exist only in this file.
+- `3d.html` and `chat.html` each carry a copy of the `I18N` object from `color.html`. A copy change in `color.html` must be repeated in both.
+- The designs share no CSS, fonts, or class names. Don't propagate edits between them unless asked.
 - `og-image.jpg` — 1200×630 social link-preview card. Referenced by `<meta property="og:image">`. Still shows the older look.
-- `laura-nails.webp`, `laura-abtme.webp`, `img1.webp` — photos used by `index.html` and `zine.html`. WebP at quality ~82; if you replace one, keep WebP and re-export at the same quality.
+- `laura-nails.webp`, `laura-abtme.webp`, `img1.webp` — photos used by `color.html` and `zine.html`. WebP at quality ~82; if you replace one, keep WebP and re-export at the same quality.
 - `service-gel.jpg`, `service-manicure.jpg`, `service-pedicure.jpg` — used only by `classic.html`'s services section.
 
 `.remember/` (Claude Code memory), `py.log`/`py.err.log` (artifacts from the optional `python -m http.server`), and `img1.png` (uncompressed source for `img1.webp`) may exist locally but are not part of the site — safe to ignore.
@@ -22,12 +26,12 @@ Tracked files at the root:
 
 No `package.json`, no test runner, no linter, no build pipeline. To work on the site:
 
-- **View locally:** open `index.html` directly in a browser (file://) — images load because they sit beside it. All three HTML files work via `file://`.
+- **View locally:** open `color.html` directly in a browser (file://) — images load because they sit beside it. All three HTML files work via `file://`.
 - **Optional local server** (only needed if you want HTTP semantics): `python -m http.server 8910` from the repo root.
-- **Deploy:** GitHub Pages serves the repo automatically; whatever lives at `index.html` is the live page. To swap which design is live, rename the files.
+- **Deploy:** GitHub Pages serves the repo automatically; whatever lives at `index.html` is the home page. To swap which design is live, rename the files.
 - **Screenshots:** headless Chrome on macOS will not go narrower than 500px, so test phone widths by loading the page in a 390px-wide `<iframe>`. Headless also does not tick main-thread transitions, so the FAQ looks stuck closed there; check it in a real browser.
 
-## Architecture (live `index.html`)
+## Architecture (live `color.html`)
 
 Section order: nav → hero (headline, nails, text + CTAs, color picker) → facts strip → services (price list, add-ons, pricing notes, group block) → about → how-it-works → faq → closing CTA → footer. Pricing lives inside the services section; there is no separate pricing section.
 
@@ -79,6 +83,9 @@ These were considered and explicitly removed/declined — don't add them back wi
 - **No service-area map.** Coverage is stated in text (Poblado, Laureles, Envigado).
 
 ## Open loops
+
+- `3d.html` and `chat.html` were checked in desktop Chrome and at 390px in an iframe, not on a real phone. The 3D page's no-WebGL and reduced-motion paths are untested.
+- No design has been picked. Laura and the user choose from the showcase at `index.html`. While it is the home page, customers who open her main link see the chooser first.
 
 - `og-image.jpg` still shows the old art-zine look. It needs a new 1200×630 card to match the live design.
 - The FAQ says Laura does simple nail art only, but both hero photos show elaborate art. Swap in a photo of her own work when one exists.
