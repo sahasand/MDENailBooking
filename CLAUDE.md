@@ -57,6 +57,15 @@ Recurring patterns worth understanding before editing:
 - **Mobile sticky WhatsApp button (`#wa-fab`)** sits after `</footer>`, is hidden from 768px up, and gets `.is-visible` once `window.scrollY > 600`.
 - **Hero photo framing** (don't shuffle without intent): `laura-nails.webp` is anchored `center top` so her face and hands stay in frame; `img1.webp` sits at `42% center`. The about section uses `laura-abtme.webp` only.
 
+## Prices are switched off (2026-11-15)
+
+The user decided the site should not show prices. Every design carries `data-prices="off"` on `<html>`:
+
+- CSS hides every element marked `data-price` (the amounts, the USD conversion note; in `classic.html` the whole pricing section and its nav links).
+- In `color.html`, `3d.html`, `chat.html` and `zine.html` a `NO_PRICE` block in the script, just before the first `setLang` call, replaces the lines that quoted a price: the service buttons read "Consultar precio" / "Ask the price", the WhatsApp prefills ask for the price, the combo no longer names the saving, and `services.sub` gains "Los precios te los paso por WhatsApp."
+- The real prices are still in each `I18N` object. To show them again, set `data-prices="on"`; the static HTML then briefly shows the no-price wording until the script runs.
+- Do not add amounts back in new copy while this is off. My advice had been to keep prices (tourists trust a posted price); the user chose to remove them.
+
 ## Copy & voice
 
 The brand voice is Laura speaking — a paisa from Medellín, casual and warm. Voice rules from explicit user feedback that must hold for any future edits:

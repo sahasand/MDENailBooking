@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-prices="off">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -1108,6 +1108,8 @@
     .d3-leaf.l1 { font-size: 36px; }
     .d3-leaf.l2 { font-size: 36px; }
   }
+  /* Prices off: see the PRICES OFF note in the script at the end of this file */
+  html[data-prices="off"] [data-price] { display: none !important; }
 </style>
 </head>
 <body>
@@ -1271,7 +1273,7 @@
         <span data-i18n="services.title">Manicure, pedicure,</span>
         <em data-i18n="services.title-accent">o las dos</em>
       </h2>
-      <p class="d3-section-sub reveal delay-2" data-i18n="services.sub">El desplazamiento corre por mi cuenta dentro de Poblado, Laureles y Envigado. Llevo todo lo que necesitamos y nos tomamos el tiempo. Sin afanes.</p>
+      <p class="d3-section-sub reveal delay-2" data-i18n="services.sub">El desplazamiento corre por mi cuenta dentro de Poblado, Laureles y Envigado. Llevo todo lo que necesitamos y nos tomamos el tiempo. Sin afanes. Los precios te los paso por WhatsApp.</p>
     </div>
     <div class="d3-svc-grid">
 
@@ -1280,13 +1282,13 @@
         <div class="d3-svc-name" data-i18n="svc-1.name">Manicure Clásico</div>
         <div class="d3-svc-desc" data-i18n="svc-1.desc">Limado, cutículas, masajito en las manos y el color que más te guste. Clásico por algo.</div>
         <div class="d3-svc-bottom">
-          <div>
+          <div data-price>
             <span class="d3-svc-price" data-i18n="svc-1.price">$45.000</span>
             <span class="d3-svc-currency">COP</span>
           </div>
           <div class="d3-svc-time">⏱ <span data-i18n="svc-1.time">45 min</span></div>
         </div>
-        <a href="#" class="d3-svc-book" data-wa data-wa-text-key="svc-1.prefill" target="_blank" rel="noopener noreferrer"><span data-i18n="services.book">Reservar</span> →</a>
+        <a href="#" class="d3-svc-book" data-wa data-wa-text-key="svc-1.prefill" target="_blank" rel="noopener noreferrer"><span data-i18n="services.book">Consultar precio</span> →</a>
       </article>
 
       <article class="d3-svc-card feat reveal delay-2" data-num="02">
@@ -1294,13 +1296,13 @@
         <div class="d3-svc-name" data-i18n="svc-2.name">Manicure en Gel</div>
         <div class="d3-svc-desc" data-i18n="svc-2.desc">Esmalte en gel que dura entre dos y tres semanas sin saltarse. La misma atención del clásico, con brillo que se queda.</div>
         <div class="d3-svc-bottom">
-          <div>
+          <div data-price>
             <span class="d3-svc-price" data-i18n="svc-2.price">$65.000</span>
             <span class="d3-svc-currency">COP</span>
           </div>
           <div class="d3-svc-time">⏱ <span data-i18n="svc-2.time">60 min</span></div>
         </div>
-        <a href="#" class="d3-svc-book" data-wa data-wa-text-key="svc-2.prefill" target="_blank" rel="noopener noreferrer"><span data-i18n="services.book">Reservar</span> →</a>
+        <a href="#" class="d3-svc-book" data-wa data-wa-text-key="svc-2.prefill" target="_blank" rel="noopener noreferrer"><span data-i18n="services.book">Consultar precio</span> →</a>
       </article>
 
       <article class="d3-svc-card reveal delay-3" data-num="03">
@@ -1308,27 +1310,27 @@
         <div class="d3-svc-name" data-i18n="svc-3.name">Pedicure Deluxe</div>
         <div class="d3-svc-desc" data-i18n="svc-3.desc">Remojo, exfoliación, durezas, masaje rico y esmalte. Esta es la que la gente vuelve a pedir.</div>
         <div class="d3-svc-bottom">
-          <div>
+          <div data-price>
             <span class="d3-svc-price" data-i18n="svc-3.price">$75.000</span>
             <span class="d3-svc-currency">COP</span>
           </div>
           <div class="d3-svc-time">⏱ <span data-i18n="svc-3.time">75 min</span></div>
         </div>
-        <a href="#" class="d3-svc-book" data-wa data-wa-text-key="svc-3.prefill" target="_blank" rel="noopener noreferrer"><span data-i18n="services.book">Reservar</span> →</a>
+        <a href="#" class="d3-svc-book" data-wa data-wa-text-key="svc-3.prefill" target="_blank" rel="noopener noreferrer"><span data-i18n="services.book">Consultar precio</span> →</a>
       </article>
 
       <article class="d3-svc-card feat-2 wide reveal delay-4" data-num="04">
         <span class="d3-svc-tag" data-i18n="svc-4.tag">Más pedido</span>
         <div class="d3-svc-name" data-i18n="svc-4.name">Combo Mani + Pedi</div>
-        <div class="d3-svc-desc" data-i18n="svc-4.desc">Manicure y pedicure completos. Ahorrás $10,000 COP.</div>
+        <div class="d3-svc-desc" data-i18n="svc-4.desc">Manicure y pedicure completos. Sale más barato que pedirlos por separado.</div>
         <div class="d3-svc-bottom">
-          <div>
+          <div data-price>
             <span class="d3-svc-price" data-i18n="svc-4.price">$110.000</span>
             <span class="d3-svc-currency">COP</span>
           </div>
           <div class="d3-svc-time">⏱ <span data-i18n="svc-4.time">2 horas</span></div>
         </div>
-        <a href="#" class="d3-svc-book" data-wa data-wa-text-key="svc-4.prefill" target="_blank" rel="noopener noreferrer"><span data-i18n="services.book">Reservar</span> →</a>
+        <a href="#" class="d3-svc-book" data-wa data-wa-text-key="svc-4.prefill" target="_blank" rel="noopener noreferrer"><span data-i18n="services.book">Consultar precio</span> →</a>
       </article>
 
     </div>
@@ -1357,7 +1359,7 @@
         <div class="d3-note-label" data-i18n="pricing.note-travel-label">Desplazamiento</div>
         <div class="d3-note-value" data-i18n="pricing.note-travel-value">Incluido en Poblado, Laureles y Envigado. Otros barrios, una platica pequeña.</div>
       </div>
-      <div class="d3-note">
+      <div class="d3-note" data-price>
         <div class="d3-note-label" data-i18n="pricing.note-usd-label">Conversión USD</div>
         <div class="d3-note-value" data-i18n="pricing.note-usd-value">Aproximada a 4,000 COP por USD. La tasa al pagar puede variar.</div>
       </div>
@@ -1869,6 +1871,36 @@
   // Initialize: read stored choice, fallback to Spanish default
   var stored = null;
   try { stored = localStorage.getItem('lang'); } catch (e) { /* ignore */ }
+  /* PRICES OFF. <html data-prices="off"> hides every amount on the page (the elements
+     marked data-price) and swaps in the lines below, so buttons and WhatsApp messages
+     ask for the price instead of quoting it. The prices themselves stay in the I18N
+     object. To show them again, change the attribute to data-prices="on". */
+  if (document.documentElement.getAttribute('data-prices') === 'off') {
+    var NO_PRICE = {
+      es: {
+        "services.book": "Consultar precio",
+        "svc-1.prefill": "¡Hola Laura! Me interesa el Manicure Clásico. ¿Me contás el precio?",
+        "svc-2.prefill": "¡Hola Laura! Me interesa el Manicure en Gel. ¿Me contás el precio?",
+        "svc-3.prefill": "¡Hola Laura! Me interesa el Pedicure Deluxe. ¿Me contás el precio?",
+        "svc-4.prefill": "¡Hola Laura! Me interesa el Combo Mani + Pedi. ¿Me contás el precio?",
+        "svc-4.desc": "Manicure y pedicure completos. Sale más barato que pedirlos por separado."
+      },
+      en: {
+        "services.book": "Ask the price",
+        "svc-1.prefill": "Hi Laura! I'm interested in the Classic Manicure. How much is it?",
+        "svc-2.prefill": "Hi Laura! I'm interested in the Gel Manicure. How much is it?",
+        "svc-3.prefill": "Hi Laura! I'm interested in the Deluxe Pedicure. How much is it?",
+        "svc-4.prefill": "Hi Laura! I'm interested in the Mani + Pedi Combo. How much is it?",
+        "svc-4.desc": "Full manicure and pedicure. It costs less than booking them separately."
+      }
+    };
+    var NO_PRICE_NOTE = {"es": " Los precios te los paso por WhatsApp.", "en": " I send prices on WhatsApp."};
+    ['es', 'en'].forEach(function (l) {
+      Object.keys(NO_PRICE[l]).forEach(function (k) { I18N[l][k] = NO_PRICE[l][k]; });
+      if (I18N[l]['services.sub']) I18N[l]['services.sub'] += NO_PRICE_NOTE[l];
+    });
+  }
+
   setLang(stored && I18N[stored] ? stored : 'es');
 
   // FAQ accordion: click question to toggle answer; Enter/Space also work.

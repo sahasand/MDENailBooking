@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-prices="off">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -896,6 +896,8 @@
     .reveal { opacity: 1; transform: none; }
     html { scroll-behavior: auto; }
   }
+  /* Prices off: see the PRICES OFF note in the script at the end of this file */
+  html[data-prices="off"] [data-price] { display: none !important; }
 </style>
 </head>
 <body>
@@ -908,7 +910,7 @@
       <div class="nav-links">
         <a href="#services" class="nav-link" data-i18n="nav.services">Servicios</a>
         <a href="#about" class="nav-link" data-i18n="nav.about">Sobre mí</a>
-        <a href="#pricing" class="nav-link" data-i18n="nav.pricing">Precios</a>
+        <a href="#pricing" class="nav-link" data-price data-i18n="nav.pricing">Precios</a>
         <a href="#faq" class="nav-link" data-i18n="nav.faq">Preguntas</a>
         <a class="btn-nav" data-wa rel="noopener noreferrer" target="_blank">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
@@ -938,7 +940,7 @@
     <div class="sheet-links">
       <a href="#services" class="sheet-link" data-close data-i18n="nav.services">Servicios</a>
       <a href="#about" class="sheet-link" data-close data-i18n="nav.about">Sobre mí</a>
-      <a href="#pricing" class="sheet-link" data-close data-i18n="nav.pricing">Precios</a>
+      <a href="#pricing" class="sheet-link" data-price data-close data-i18n="nav.pricing">Precios</a>
       <a href="#faq" class="sheet-link" data-close data-i18n="nav.faq">Preguntas</a>
       <a class="btn btn-rose sheet-cta" data-wa rel="noopener noreferrer" target="_blank" data-close>
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
@@ -1012,8 +1014,8 @@
         <div class="card-meta">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           <span data-i18n="services.classic-time">45 min</span>
-          <span class="dot">&middot;</span>
-          <span class="price">$45,000 COP</span>
+          <span class="dot" data-price>&middot;</span>
+          <span class="price" data-price>$45,000 COP</span>
         </div>
       </article>
       <article class="card reveal delay-1">
@@ -1026,8 +1028,8 @@
         <div class="card-meta">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           <span data-i18n="services.gel-time">60 min</span>
-          <span class="dot">&middot;</span>
-          <span class="price">$65,000 COP</span>
+          <span class="dot" data-price>&middot;</span>
+          <span class="price" data-price>$65,000 COP</span>
         </div>
       </article>
       <article class="card reveal delay-2">
@@ -1040,8 +1042,8 @@
         <div class="card-meta">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           <span data-i18n="services.deluxe-time">75 min</span>
-          <span class="dot">&middot;</span>
-          <span class="price">$75,000 COP</span>
+          <span class="dot" data-price>&middot;</span>
+          <span class="price" data-price>$75,000 COP</span>
         </div>
       </article>
     </div>
@@ -1144,7 +1146,7 @@
 <div class="strip white-blush"></div>
 
 <!-- ─────────── PRICING ─────────── -->
-<section class="pricing section" id="pricing">
+<section class="pricing section" id="pricing" data-price>
   <div class="container">
     <div class="head">
       <p class="eyebrow rose reveal" data-i18n="pricing.eyebrow">Cuánto cuesta</p>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-prices="off">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -225,6 +225,9 @@
     @keyframes leave { to { opacity: 0; height: 0; padding-block: 0; margin-bottom: -4px; } }
     @keyframes arrive { from { opacity: 0; transform: translateY(12px) scale(.96); } }
   }
+  /* Prices off: see the PRICES OFF note in the script at the end of this file */
+  html[data-prices="off"] [data-price] { display: none !important; }
+  html[data-prices="off"] .card-foot .time { margin-right: auto; }
 </style>
 </head>
 <body>
@@ -279,10 +282,10 @@
            played one at a time as the visitor asks. Without it, they show as a plain thread. -->
       <div class="bank">
       <section class="topic" data-topic="services" id="services">
-      <h2 class="me" data-i18n="x.ask-services">¿Qué hacés y cuánto cuesta?</h2>
+      <h2 class="me" data-i18n="x.ask-services">¿Qué servicios hacés?</h2>
       <div class="her">
         <img class="mini" src="laura-nails.webp" width="768" height="1365" alt="" loading="lazy" decoding="async" />
-        <p class="b" data-i18n="x.svc-intro">Esto es lo que hago. Los precios van en pesos colombianos.</p>
+        <p class="b" data-i18n="x.svc-intro">Esto es lo que hago. Tocá "Consultar precio" en el que te guste y te lo paso por WhatsApp.</p>
 
         <article class="card">
           <div class="card-main">
@@ -294,8 +297,8 @@
           </div>
           <div class="card-foot">
             <span class="time" data-i18n="svc-1.time">45 min</span>
-            <p class="price"><span data-i18n="svc-1.price">$45.000</span> <small>COP</small></p>
-            <a class="btn" id="svc-1-book" aria-labelledby="svc-1-book svc-1-name" href="https://wa.me/573006159715" data-wa data-wa-text-key="svc-1.prefill" target="_blank" rel="noopener noreferrer" data-i18n="services.book">Reservar</a>
+            <p class="price" data-price><span data-i18n="svc-1.price">$45.000</span> <small>COP</small></p>
+            <a class="btn" id="svc-1-book" aria-labelledby="svc-1-book svc-1-name" href="https://wa.me/573006159715" data-wa data-wa-text-key="svc-1.prefill" target="_blank" rel="noopener noreferrer" data-i18n="services.book">Consultar precio</a>
           </div>
         </article>
         <article class="card">
@@ -308,8 +311,8 @@
           </div>
           <div class="card-foot">
             <span class="time" data-i18n="svc-2.time">60 min</span>
-            <p class="price"><span data-i18n="svc-2.price">$65.000</span> <small>COP</small></p>
-            <a class="btn" id="svc-2-book" aria-labelledby="svc-2-book svc-2-name" href="https://wa.me/573006159715" data-wa data-wa-text-key="svc-2.prefill" target="_blank" rel="noopener noreferrer" data-i18n="services.book">Reservar</a>
+            <p class="price" data-price><span data-i18n="svc-2.price">$65.000</span> <small>COP</small></p>
+            <a class="btn" id="svc-2-book" aria-labelledby="svc-2-book svc-2-name" href="https://wa.me/573006159715" data-wa data-wa-text-key="svc-2.prefill" target="_blank" rel="noopener noreferrer" data-i18n="services.book">Consultar precio</a>
           </div>
         </article>
         <article class="card">
@@ -322,8 +325,8 @@
           </div>
           <div class="card-foot">
             <span class="time" data-i18n="svc-3.time">75 min</span>
-            <p class="price"><span data-i18n="svc-3.price">$75.000</span> <small>COP</small></p>
-            <a class="btn" id="svc-3-book" aria-labelledby="svc-3-book svc-3-name" href="https://wa.me/573006159715" data-wa data-wa-text-key="svc-3.prefill" target="_blank" rel="noopener noreferrer" data-i18n="services.book">Reservar</a>
+            <p class="price" data-price><span data-i18n="svc-3.price">$75.000</span> <small>COP</small></p>
+            <a class="btn" id="svc-3-book" aria-labelledby="svc-3-book svc-3-name" href="https://wa.me/573006159715" data-wa data-wa-text-key="svc-3.prefill" target="_blank" rel="noopener noreferrer" data-i18n="services.book">Consultar precio</a>
           </div>
         </article>
         <article class="card top-pick">
@@ -331,13 +334,13 @@
             <div>
               <span class="tag" data-i18n="svc-4.tag">Más pedido</span>
               <h3 id="svc-4-name" data-i18n="svc-4.name">Combo Mani + Pedi</h3>
-              <p class="desc" data-i18n="svc-4.desc">Manicure y pedicure completos. Ahorrás $10.000 COP.</p>
+              <p class="desc" data-i18n="svc-4.desc">Manicure y pedicure completos. Sale más barato que pedirlos por separado.</p>
             </div>
           </div>
           <div class="card-foot">
             <span class="time" data-i18n="svc-4.time">2 horas</span>
-            <p class="price"><span data-i18n="svc-4.price">$110.000</span> <small>COP</small></p>
-            <a class="btn" id="svc-4-book" aria-labelledby="svc-4-book svc-4-name" href="https://wa.me/573006159715" data-wa data-wa-text-key="svc-4.prefill" target="_blank" rel="noopener noreferrer" data-i18n="services.book">Reservar</a>
+            <p class="price" data-price><span data-i18n="svc-4.price">$110.000</span> <small>COP</small></p>
+            <a class="btn" id="svc-4-book" aria-labelledby="svc-4-book svc-4-name" href="https://wa.me/573006159715" data-wa data-wa-text-key="svc-4.prefill" target="_blank" rel="noopener noreferrer" data-i18n="services.book">Consultar precio</a>
           </div>
         </article>
 
@@ -356,7 +359,7 @@
       <div class="her">
         <img class="mini" src="laura-nails.webp" width="768" height="1365" alt="" loading="lazy" decoding="async" />
         <p class="b" data-i18n="faq.a5">Lo más fácil es efectivo en pesos. También recibo Nequi, Daviplata y transferencias internacionales por Wise. Todavía no tengo datáfono, ¡disculpame!</p>
-        <p class="b" data-i18n="x.pay2">Si pagás en dólares, calculo más o menos 4.000 pesos por dólar. La tasa del día puede variar.</p>
+        <p class="b" data-price data-i18n="x.pay2">Si pagás en dólares, calculo más o menos 4.000 pesos por dólar. La tasa del día puede variar.</p>
       </div>
       </section>
       <section class="topic" data-topic="group">
@@ -846,6 +849,44 @@
   });
   var storedLang = null;
   try { storedLang = localStorage.getItem('lang'); } catch (e) { /* ignore */ }
+  /* PRICES OFF. <html data-prices="off"> hides every amount on the page (the elements
+     marked data-price) and swaps in the lines below, so buttons and WhatsApp messages
+     ask for the price instead of quoting it. The prices themselves stay in the I18N
+     object. To show them again, change the attribute to data-prices="on". */
+  if (document.documentElement.getAttribute('data-prices') === 'off') {
+    var NO_PRICE = {
+      es: {
+        "services.book": "Consultar precio",
+        "svc-1.prefill": "¡Hola Laura! Me interesa el Manicure Clásico. ¿Me contás el precio?",
+        "svc-2.prefill": "¡Hola Laura! Me interesa el Manicure en Gel. ¿Me contás el precio?",
+        "svc-3.prefill": "¡Hola Laura! Me interesa el Pedicure Deluxe. ¿Me contás el precio?",
+        "svc-4.prefill": "¡Hola Laura! Me interesa el Combo Mani + Pedi. ¿Me contás el precio?",
+        "svc-4.desc": "Manicure y pedicure completos. Sale más barato que pedirlos por separado.",
+        "x.ask-services": "¿Qué servicios hacés?",
+        "x.svc-intro": "Esto es lo que hago. Tocá \"Consultar precio\" en el que te guste y te lo paso por WhatsApp.",
+        "x.book-say": "Me interesa: ",
+        "x.book-done": "Listo, ya quedó armado tu mensaje. Mandámelo por WhatsApp y te paso el precio y la hora."
+      },
+      en: {
+        "services.book": "Ask the price",
+        "svc-1.prefill": "Hi Laura! I'm interested in the Classic Manicure. How much is it?",
+        "svc-2.prefill": "Hi Laura! I'm interested in the Gel Manicure. How much is it?",
+        "svc-3.prefill": "Hi Laura! I'm interested in the Deluxe Pedicure. How much is it?",
+        "svc-4.prefill": "Hi Laura! I'm interested in the Mani + Pedi Combo. How much is it?",
+        "svc-4.desc": "Full manicure and pedicure. It costs less than booking them separately.",
+        "x.ask-services": "What services do you offer?",
+        "x.svc-intro": "Here's what I do. Tap \"Ask the price\" on the one you like and I'll send it on WhatsApp.",
+        "x.book-say": "I'm interested in: ",
+        "x.book-done": "Done, your message is ready. Send it to me on WhatsApp and I'll send you the price and a time."
+      }
+    };
+    var NO_PRICE_NOTE = {"es": " Los precios te los paso por WhatsApp.", "en": " I send prices on WhatsApp."};
+    ['es', 'en'].forEach(function (l) {
+      Object.keys(NO_PRICE[l]).forEach(function (k) { I18N[l][k] = NO_PRICE[l][k]; });
+      if (I18N[l]['services.sub']) I18N[l]['services.sub'] += NO_PRICE_NOTE[l];
+    });
+  }
+
   setLang(storedLang && I18N[storedLang] ? storedLang : 'es');
 
   /* ── The live conversation ──
