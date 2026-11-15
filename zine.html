@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Laura Nails · Manicure y Pedicure a Domicilio en Medellín</title>
+<title>Laura Nails | Manicure y pedicure a domicilio en Medellín</title>
 <meta name="description" content="¡Hola! Soy Laura. Hago manicure y pedicure en tu hotel, Airbnb o apartamento en Medellín. Escribime por WhatsApp." />
 <meta name="theme-color" content="#fef7ec" />
 
@@ -13,7 +13,7 @@
 <!-- Social link preview (OG / Twitter) -->
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://sahasand.github.io/MDENailBooking/" />
-<meta property="og:title" content="Laura Nails · Manicure y Pedicure a Domicilio en Medellín" />
+<meta property="og:title" content="Laura Nails | Manicure y pedicure a domicilio en Medellín" />
 <meta property="og:description" content="Voy a tu hotel, Airbnb o apartamento. Escribime por WhatsApp." />
 <meta property="og:image" content="https://sahasand.github.io/MDENailBooking/og-image.jpg" />
 <meta property="og:image:width" content="1200" />
@@ -22,7 +22,7 @@
 <meta property="og:locale" content="es_CO" />
 <meta property="og:locale:alternate" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Laura Nails · Manicure y Pedicure a Domicilio en Medellín" />
+<meta name="twitter:title" content="Laura Nails | Manicure y pedicure a domicilio en Medellín" />
 <meta name="twitter:description" content="Voy a tu hotel, Airbnb o apartamento. Escribime por WhatsApp." />
 <meta name="twitter:image" content="https://sahasand.github.io/MDENailBooking/og-image.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1110,6 +1110,33 @@
   }
   /* Prices off: see the PRICES OFF note in the script at the end of this file */
   html[data-prices="off"] [data-price] { display: none !important; }
+  /* ───── Restyle (2026-11-15) ─────
+     Same sections and markup as before. Crisp white paper instead of cream, a sharper
+     sunset palette, serif italics instead of handwriting for the big accents, plain
+     small labels, and the scattered flowers, stars and arrows removed.
+     To go back, delete this block. */
+  :root, body, [class^="d3-"] {
+    --cream: #FFFFFF;
+    --ink: #1C0F1A;
+    --terracotta: #EE4136;
+    --coral: #FF7A4D;
+    --peach: #FFE7DC;
+    --gold: #FFB627;
+    --plum: #3D1136;
+  }
+  body { background: #FFFFFF; color: #1C0F1A; }
+  .d3-h1 { font-size: clamp(3.1rem, 6.3vw, 5.5rem) !important; line-height: 0.97; letter-spacing: -0.03em; }
+  .d3-h1 .d3-h1-script, .d3-section-title em, .d3-about-title em, .d3-cta-title em {
+    font-family: 'Fraunces', serif; font-style: italic; font-weight: 400; font-size: 1em; letter-spacing: -0.02em;
+  }
+  .d3-h1-underline { display: none; }
+  .d3-section-eyebrow, .d3-about-eyebrow, .d3-cta-eyebrow {
+    font-family: 'Outfit', system-ui, sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+  }
+  .d3-svc-card { border: 1px solid rgba(28, 15, 26, 0.08); box-shadow: 0 28px 50px -36px rgba(28, 15, 26, 0.45); }
+  .d3-faq-item { border: 1px solid rgba(28, 15, 26, 0.08); }
+  .d3-nav { background: rgba(255, 255, 255, 0.9); border-bottom-color: rgba(28, 15, 26, 0.08); }
+  .d3-footer-sub { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1.5rem; }
 </style>
 </head>
 <body>
@@ -1134,7 +1161,7 @@
         <button type="button" class="lang-btn" data-lang="es" data-i18n-aria="lang.es-aria" aria-pressed="true">ES</button>
         <button type="button" class="lang-btn" data-lang="en" data-i18n-aria="lang.en-aria" aria-pressed="false">EN</button>
       </div>
-      <a href="#" class="d3-nav-cta" data-wa target="_blank" rel="noopener noreferrer"><span data-i18n="nav.book">Escribime</span> →</a>
+      <a href="#" class="d3-nav-cta" data-wa target="_blank" rel="noopener noreferrer"><span data-i18n="nav.book">Escribime</span></a>
     </div>
   </nav>
 
@@ -1143,7 +1170,7 @@
     <div class="d3-sunset" aria-hidden="true"></div>
     <div class="d3-hero-grid">
       <div>
-        <div class="d3-eyebrow" data-i18n="hero.eyebrow">Manicure y Pedicure a Domicilio · Medellín</div>
+        <div class="d3-eyebrow" data-i18n="hero.eyebrow">Manicure y pedicure a domicilio en Medellín</div>
         <h1 class="d3-display d3-h1">
           <span data-i18n="hero.title">Uñas bonitas,</span><br/>
           <span class="d3-h1-script">
@@ -1159,7 +1186,7 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-1 1.1-.2.2-.4.2-.7.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6.1-.1.3-.4.4-.5.1-.2.2-.3.3-.5.1-.2.1-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4 0 1.4 1 2.8 1.2 3 .1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.4c1.4.8 3 1.2 4.7 1.2C17.5 21.8 22 17.3 22 11.8 22 6.3 17.5 2 12 2z"/></svg>
             <span data-i18n="hero.cta">Escribime por WhatsApp</span>
           </a>
-          <a href="#services" class="d3-btn-secondary"><span data-i18n="hero.cta2">Ver servicios</span> →</a>
+          <a href="#services" class="d3-btn-secondary"><span data-i18n="hero.cta2">Ver servicios</span></a>
         </div>
         <div class="d3-hero-side-meta">
           <div>
@@ -1177,9 +1204,6 @@
         </div>
       </div>
       <div class="d3-hero-visual">
-        <span class="d3-hero-decor dec-1" aria-hidden="true">✿</span>
-        <span class="d3-hero-decor dec-2" aria-hidden="true">✦</span>
-        <span class="d3-hero-decor dec-3" aria-hidden="true">✿</span>
         <div class="d3-handwritten h1" data-i18n="hero.scribble-1">uñas frescas</div>
         <div class="d3-photo-card p1">
           <div class="d3-tape t1" aria-hidden="true"></div>
@@ -1192,11 +1216,9 @@
           <div class="d3-tape t2" aria-hidden="true"></div>
           <img src="img1.webp" data-i18n-alt="hero.alt-art" alt="Diseños de nail art a mano" loading="eager" decoding="async" />
         </div>
-        <div class="d3-leaf l1" aria-hidden="true">🌿</div>
-        <div class="d3-leaf l2" aria-hidden="true">🌺</div>
         <div class="d3-handwritten h2" data-i18n="hero.scribble-2">¡a tu casa!</div>
 
-        <span class="d3-sticker s1" data-i18n="hero.sticker-1">★ Hecho en Medellín</span>
+        <span class="d3-sticker s1" data-i18n="hero.sticker-1">Hecho en Medellín</span>
         <span class="d3-sticker s2" data-i18n="hero.sticker-2">100% a domicilio</span>
 
         <div class="d3-stamp-wrap" aria-hidden="true">
@@ -1213,7 +1235,7 @@
           <div class="d3-stamp-center">
             <div>
               <span data-i18n="hero.stamp-word">tranqui</span>
-              <small data-i18n="hero.stamp-tag">EST · 2024</small>
+              <small data-i18n="hero.stamp-tag">EST 2024</small>
             </div>
           </div>
         </div>
@@ -1268,7 +1290,7 @@
   <!-- SERVICES -->
   <section id="services" class="d3-services">
     <div class="d3-section-head">
-      <div class="d3-section-eyebrow reveal">~ <span data-i18n="services.eyebrow">Lo que hago</span> ~</div>
+      <div class="d3-section-eyebrow reveal"><span data-i18n="services.eyebrow">Lo que hago</span></div>
       <h2 class="d3-display d3-section-title reveal delay-1">
         <span data-i18n="services.title">Manicure, pedicure,</span>
         <em data-i18n="services.title-accent">o las dos</em>
@@ -1286,9 +1308,9 @@
             <span class="d3-svc-price" data-i18n="svc-1.price">$45.000</span>
             <span class="d3-svc-currency">COP</span>
           </div>
-          <div class="d3-svc-time">⏱ <span data-i18n="svc-1.time">45 min</span></div>
+          <div class="d3-svc-time"><span data-i18n="svc-1.time">45 min</span></div>
         </div>
-        <a href="#" class="d3-svc-book" data-wa data-wa-text-key="svc-1.prefill" target="_blank" rel="noopener noreferrer"><span data-i18n="services.book">Consultar precio</span> →</a>
+        <a href="#" class="d3-svc-book" data-wa data-wa-text-key="svc-1.prefill" target="_blank" rel="noopener noreferrer"><span data-i18n="services.book">Consultar precio</span></a>
       </article>
 
       <article class="d3-svc-card feat reveal delay-2" data-num="02">
@@ -1300,9 +1322,9 @@
             <span class="d3-svc-price" data-i18n="svc-2.price">$65.000</span>
             <span class="d3-svc-currency">COP</span>
           </div>
-          <div class="d3-svc-time">⏱ <span data-i18n="svc-2.time">60 min</span></div>
+          <div class="d3-svc-time"><span data-i18n="svc-2.time">60 min</span></div>
         </div>
-        <a href="#" class="d3-svc-book" data-wa data-wa-text-key="svc-2.prefill" target="_blank" rel="noopener noreferrer"><span data-i18n="services.book">Consultar precio</span> →</a>
+        <a href="#" class="d3-svc-book" data-wa data-wa-text-key="svc-2.prefill" target="_blank" rel="noopener noreferrer"><span data-i18n="services.book">Consultar precio</span></a>
       </article>
 
       <article class="d3-svc-card reveal delay-3" data-num="03">
@@ -1314,9 +1336,9 @@
             <span class="d3-svc-price" data-i18n="svc-3.price">$75.000</span>
             <span class="d3-svc-currency">COP</span>
           </div>
-          <div class="d3-svc-time">⏱ <span data-i18n="svc-3.time">75 min</span></div>
+          <div class="d3-svc-time"><span data-i18n="svc-3.time">75 min</span></div>
         </div>
-        <a href="#" class="d3-svc-book" data-wa data-wa-text-key="svc-3.prefill" target="_blank" rel="noopener noreferrer"><span data-i18n="services.book">Consultar precio</span> →</a>
+        <a href="#" class="d3-svc-book" data-wa data-wa-text-key="svc-3.prefill" target="_blank" rel="noopener noreferrer"><span data-i18n="services.book">Consultar precio</span></a>
       </article>
 
       <article class="d3-svc-card feat-2 wide reveal delay-4" data-num="04">
@@ -1328,9 +1350,9 @@
             <span class="d3-svc-price" data-i18n="svc-4.price">$110.000</span>
             <span class="d3-svc-currency">COP</span>
           </div>
-          <div class="d3-svc-time">⏱ <span data-i18n="svc-4.time">2 horas</span></div>
+          <div class="d3-svc-time"><span data-i18n="svc-4.time">2 horas</span></div>
         </div>
-        <a href="#" class="d3-svc-book" data-wa data-wa-text-key="svc-4.prefill" target="_blank" rel="noopener noreferrer"><span data-i18n="services.book">Consultar precio</span> →</a>
+        <a href="#" class="d3-svc-book" data-wa data-wa-text-key="svc-4.prefill" target="_blank" rel="noopener noreferrer"><span data-i18n="services.book">Consultar precio</span></a>
       </article>
 
     </div>
@@ -1371,10 +1393,9 @@
         <div class="d3-group-card-eyebrow" data-i18n="group.eyebrow">¿En grupo?</div>
         <p class="d3-group-card-text" data-i18n="group.text">¿Vienen varias? Te armo un plan personalizado para el grupo.</p>
         <a href="#" class="d3-group-card-btn" data-wa data-wa-text-key="group.prefill" target="_blank" rel="noopener noreferrer">
-          <span data-i18n="group.cta">Pedir tarifa de grupo</span> →
+          <span data-i18n="group.cta">Pedir tarifa de grupo</span>
         </a>
       </div>
-      <div class="d3-group-card-deco" aria-hidden="true">✿✿✿</div>
     </div>
 
   </section>
@@ -1386,10 +1407,10 @@
         <div class="d3-about-photo">
           <img src="laura-abtme.webp" data-i18n-alt="about.alt" alt="Laura en su estudio en Medellín" loading="lazy" decoding="async" />
         </div>
-        <div class="d3-about-quote" data-i18n="about.quote">¡me encanta lo que hago! ✿</div>
+        <div class="d3-about-quote" data-i18n="about.quote">¡me encanta lo que hago!</div>
       </div>
       <div>
-        <div class="d3-about-eyebrow reveal">~ <span data-i18n="about.eyebrow">Conocé a Laura</span> ~</div>
+        <div class="d3-about-eyebrow reveal"><span data-i18n="about.eyebrow">Conocé a Laura</span></div>
         <h2 class="d3-display d3-about-title reveal delay-1">
           <span data-i18n="about.title">Hola, soy</span>
           <em data-i18n="about.title-accent">Laura</em>
@@ -1402,8 +1423,8 @@
           <span class="d3-about-chip" data-i18n="about.chip-3">Esmaltes que me encantan</span>
           <span class="d3-about-chip" data-i18n="about.chip-4">Horarios flexibles</span>
         </div>
-        <div class="d3-since" data-i18n="about.since">★ Paisa · 2 años haciendo uñas ★</div>
-        <div class="d3-about-sig" data-i18n="about.sig">Laura ✿</div>
+        <div class="d3-since" data-i18n="about.since">Paisa, 2 años haciendo uñas</div>
+        <div class="d3-about-sig" data-i18n="about.sig">Laura</div>
       </div>
     </div>
   </section>
@@ -1411,7 +1432,7 @@
   <!-- HOW -->
   <section id="how" class="d3-how">
     <div class="d3-section-head">
-      <div class="d3-section-eyebrow reveal">~ <span data-i18n="how.eyebrow">Cómo funciona</span> ~</div>
+      <div class="d3-section-eyebrow reveal"><span data-i18n="how.eyebrow">Cómo funciona</span></div>
       <h2 class="d3-display d3-section-title reveal delay-1" data-i18n="how.title">Tres pasos fáciles</h2>
       <p class="d3-section-sub reveal delay-2" data-i18n="how.sub">Ningún afán. Cero filas.</p>
     </div>
@@ -1445,7 +1466,7 @@
   <!-- FAQ -->
   <section id="faq" class="d3-faq">
     <div class="d3-section-head">
-      <div class="d3-section-eyebrow reveal">~ <span data-i18n="faq.eyebrow">Preguntas frecuentes</span> ~</div>
+      <div class="d3-section-eyebrow reveal"><span data-i18n="faq.eyebrow">Preguntas frecuentes</span></div>
       <h2 class="d3-display d3-section-title reveal delay-1" data-i18n="faq.title">Lo que la gente me pregunta</h2>
     </div>
     <div class="d3-faq-list">
@@ -1483,8 +1504,7 @@
   <!-- CTA -->
   <section class="d3-cta">
     <div class="d3-cta-inner">
-      <div class="d3-cta-deco" aria-hidden="true">✿ ✦ ✿</div>
-      <div class="d3-cta-eyebrow reveal">~ <span data-i18n="cta.eyebrow">¿Listas?</span> ~</div>
+      <div class="d3-cta-eyebrow reveal"><span data-i18n="cta.eyebrow">¿Listas?</span></div>
       <h2 class="d3-display d3-cta-title reveal delay-1">
         <span data-i18n="cta.title">Tus uñas</span>
         <em data-i18n="cta.title-accent">te esperan</em>
@@ -1495,8 +1515,8 @@
         <span data-i18n="cta.btn">Escribime por WhatsApp</span>
       </a>
       <div class="d3-cta-meta">
-        <span>🕒 <span data-i18n="cta.hours">Suelo responder en menos de 15 minutos</span></span>
-        <span>📍 <span data-i18n="cta.area">Poblado, Laureles y Envigado</span></span>
+        <span><span data-i18n="cta.hours">Suelo responder en menos de 15 minutos</span></span>
+        <span><span data-i18n="cta.area">Poblado, Laureles y Envigado</span></span>
       </div>
     </div>
   </section>
@@ -1506,9 +1526,7 @@
     <div class="d3-footer-logo">Laura Nails</div>
     <div class="d3-footer-sub">
       <span data-i18n="footer.tagline">Manicure y Pedicure a Domicilio en Medellín</span>
-      ·
-      <span data-i18n="footer.rights">Laura Nails · Medellín, Colombia</span>
-      ·
+      <span data-i18n="footer.rights">Laura Nails, Medellín, Colombia</span>
       © 2026
     </div>
   </footer>
@@ -1528,7 +1546,7 @@
 
   var I18N = {
     es: {
-      'meta.title': 'Laura Nails · Manicure y Pedicure a Domicilio en Medellín',
+      'meta.title': 'Laura Nails | Manicure y pedicure a domicilio en Medellín',
       'meta.description': '¡Hola! Soy Laura. Hago manicure y pedicure en tu hotel, Airbnb o apartamento en Medellín. Escribime por WhatsApp.',
       'lang.es-aria': 'Cambiar a español',
       'lang.en-aria': 'Cambiar a inglés',
@@ -1541,7 +1559,7 @@
       'nav.faq': 'Preguntas',
       'nav.book': 'Escribime',
 
-      'hero.eyebrow': 'Manicure y Pedicure a Domicilio · Medellín',
+      'hero.eyebrow': 'Manicure y pedicure a domicilio en Medellín',
       'hero.title': 'Uñas bonitas,',
       'hero.title-accent': 'donde vos estés',
       'hero.sub': '¡Hola! Soy Laura, paisa de toda la vida. Voy a tu hotel, Airbnb o apartamento para que te relajés tranqui y salgás de Medellín con las uñas hermosas.',
@@ -1555,10 +1573,10 @@
       'hero.stat-1-l': 'a domicilio',
       'hero.stat-2-l': 'por servicio',
       'hero.stat-3-l': 'con ayudita de Translate',
-      'hero.sticker-1': '★ Hecho en Medellín',
+      'hero.sticker-1': 'Hecho en Medellín',
       'hero.sticker-2': '100% a domicilio',
       'hero.stamp-word': 'tranqui',
-      'hero.stamp-tag': 'EST · 2024',
+      'hero.stamp-tag': 'EST 2024',
 
       'services.eyebrow': 'Lo que hago',
       'services.title': 'Manicure, pedicure,',
@@ -1624,9 +1642,9 @@
       'about.chip-2': 'Instrumentos limpios, siempre',
       'about.chip-3': 'Esmaltes que me encantan',
       'about.chip-4': 'Horarios flexibles',
-      'about.sig': 'Laura ✿',
-      'about.since': '★ Paisa · 2 años haciendo uñas ★',
-      'about.quote': '¡me encanta lo que hago! ✿',
+      'about.sig': 'Laura',
+      'about.since': 'Paisa, 2 años haciendo uñas',
+      'about.quote': '¡me encanta lo que hago!',
       'about.alt': 'Laura en su estudio en Medellín',
 
       'how.eyebrow': 'Cómo funciona',
@@ -1665,12 +1683,12 @@
       'cta.area': 'Poblado, Laureles y Envigado',
 
       'footer.tagline': 'Manicure y Pedicure a Domicilio en Medellín',
-      'footer.rights': 'Laura Nails · Medellín, Colombia',
+      'footer.rights': 'Laura Nails, Medellín, Colombia',
 
       'wa.default-text': '¡Hola Laura! Vi tu sitio web.'
     },
     en: {
-      'meta.title': 'Laura Nails · Mani & Pedi at Your Place in Medellín',
+      'meta.title': 'Laura Nails | Mani and pedi at your place in Medellín',
       'meta.description': "Hola! I'm Laura. I do manicures and pedicures at your hotel, Airbnb, or apartment in Medellín. Message me on WhatsApp.",
       'lang.es-aria': 'Switch to Spanish',
       'lang.en-aria': 'Switch to English',
@@ -1683,7 +1701,7 @@
       'nav.faq': 'FAQ',
       'nav.book': 'Message me',
 
-      'hero.eyebrow': 'Mani & Pedi at Your Place · Medellín',
+      'hero.eyebrow': 'Mani and pedi at your place in Medellín',
       'hero.title': 'Pretty nails,',
       'hero.title-accent': 'right where you are',
       'hero.sub': "Hola! I'm Laura, born and raised here. I come to your hotel, Airbnb, or apartment so you can sit back, relax, and still leave Medellín looking cute.",
@@ -1697,10 +1715,10 @@
       'hero.stat-1-l': 'at-home',
       'hero.stat-2-l': 'per service',
       'hero.stat-3-l': 'with a little Translate help',
-      'hero.sticker-1': '★ Made in Medellín',
+      'hero.sticker-1': 'Made in Medellín',
       'hero.sticker-2': '100% at-home',
       'hero.stamp-word': 'chill',
-      'hero.stamp-tag': 'EST · 2024',
+      'hero.stamp-tag': 'EST 2024',
 
       'services.eyebrow': 'What I Do',
       'services.title': 'Mani, pedi,',
@@ -1766,9 +1784,9 @@
       'about.chip-2': 'Clean tools, always',
       'about.chip-3': 'Polishes I love',
       'about.chip-4': 'Flexible hours',
-      'about.sig': 'Laura ✿',
-      'about.since': '★ Paisa · 2 years doing nails ★',
-      'about.quote': 'I love what I do! ✿',
+      'about.sig': 'Laura',
+      'about.since': 'Paisa, 2 years doing nails',
+      'about.quote': 'I love what I do!',
       'about.alt': 'Laura at her studio in Medellín',
 
       'how.eyebrow': 'How It Works',
@@ -1807,7 +1825,7 @@
       'cta.area': 'Poblado, Laureles & Envigado',
 
       'footer.tagline': 'Mani & Pedi at Your Place in Medellín',
-      'footer.rights': 'Laura Nails · Medellín, Colombia',
+      'footer.rights': 'Laura Nails, Medellín, Colombia',
 
       'wa.default-text': 'Hi Laura! I saw your website.'
     }

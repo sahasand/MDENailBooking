@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Laura Nails | Manicure y Pedicure a Domicilio en Medellín</title>
 <meta name="description" content="¡Hola! Soy Laura. Hago manicure y pedicure en tu hotel, Airbnb o apartamento en Medellín. Escribime por WhatsApp." />
-<meta name="theme-color" content="#FAF6F2" />
+<meta name="theme-color" content="#170811" />
 
 <!-- Social link preview (OG / Twitter) -->
 <meta property="og:type" content="website" />
@@ -898,6 +898,58 @@
   }
   /* Prices off: see the PRICES OFF note in the script at the end of this file */
   html[data-prices="off"] [data-price] { display: none !important; }
+  /* ───── Night edition (2026-11-15) ─────
+     Same sections and markup as before. This layer replaces the pale cream look:
+     a deep plum page, Laura's guayaba pink as the one accent, larger and tighter
+     headlines, and cards that lift on hover. To go back, delete this block. */
+  :root {
+    --cream: #170811;        /* page */
+    --blush: #26101B;        /* panels and cards */
+    --dusty-rose: #E8436F;   /* accent */
+    --deep-rose: #FF8FAE;    /* accent on text */
+    --espresso: #FDEEF2;     /* text */
+    --warm-gray: #C9ADB7;    /* secondary text */
+  }
+  html { background: #170811; color-scheme: dark; }
+  ::selection { background: #E8436F; color: #fff; }
+  .services, .how { background: #1D0B15; }
+  .strip.cream-white { background: linear-gradient(to bottom, var(--cream), #1D0B15); }
+  .strip.white-cream { background: linear-gradient(to bottom, #1D0B15, var(--cream)); }
+  .strip.white-blush { background: linear-gradient(to bottom, #1D0B15, var(--blush)); }
+
+  .nav.scrolled { background: rgba(23, 8, 17, 0.88); box-shadow: 0 1px 0 rgba(253, 238, 242, 0.08); }
+  .lang-toggle { border-color: rgba(253, 238, 242, 0.25); background: rgba(253, 238, 242, 0.06); }
+  .lang-btn[aria-pressed="true"] { color: #170811; }
+  .sheet-backdrop { background: rgba(0, 0, 0, 0.6); }
+  .sheet-link { border-bottom-color: rgba(253, 238, 242, 0.12); }
+
+  .btn-dark, .btn-outline:hover { background: var(--espresso); color: #170811; }
+  .btn-light { background: #fff; color: #170811; }
+  .btn-rose, .btn-nav { box-shadow: 0 12px 30px -12px rgba(232, 67, 111, 0.75); }
+
+  .hero {
+    background:
+      radial-gradient(ellipse 58% 55% at 78% 38%, rgba(232, 67, 111, 0.30) 0%, transparent 62%),
+      radial-gradient(ellipse 70% 60% at 6% 96%, rgba(255, 143, 174, 0.10) 0%, transparent 65%),
+      var(--cream);
+  }
+  .hero h1 { font-size: clamp(2.9rem, 6vw, 5.2rem); line-height: 1.02; letter-spacing: -0.02em; }
+  .hero h1 em { color: var(--deep-rose); }
+  .h2 { font-size: clamp(2.2rem, 4.4vw, 3.5rem); line-height: 1.08; letter-spacing: -0.015em; }
+  .trust-chip { background: rgba(253, 238, 242, 0.06); border-color: rgba(253, 238, 242, 0.16); }
+  .hero-link-secondary { border-bottom-color: rgba(253, 238, 242, 0.4); }
+  .hero-portrait img { box-shadow: 0 40px 80px -24px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(253, 238, 242, 0.1); }
+
+  .card { border: 1px solid rgba(253, 238, 242, 0.09); transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.35s ease; }
+  .card:hover { transform: translateY(-6px); border-color: rgba(232, 67, 111, 0.65); }
+  .icon-circle, .chip-dot { background: rgba(232, 67, 111, 0.18); }
+  .about-blob { background: rgba(232, 67, 111, 0.35); }
+  .about-image { box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.8); }
+  .connector { background: rgba(253, 238, 242, 0.16); }
+  .step-num { color: rgba(232, 67, 111, 0.6); }
+  .faq-item { border-bottom-color: rgba(253, 238, 242, 0.12); }
+  .footer-cta { background: linear-gradient(160deg, #D62F5E 0%, #8E1740 100%); }
+  @media (prefers-reduced-motion: reduce) { .card, .card:hover { transition: none; transform: none; } }
 </style>
 </head>
 <body>
