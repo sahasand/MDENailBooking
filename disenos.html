@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Laura Nails | Seis diseños</title>
+<!-- A chooser between designs, not for customers, so search engines are asked to skip it. -->
+<meta name="robots" content="noindex" />
+
+<!-- Link preview when the address is shared -->
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://sahasand.github.io/MDENailBooking/disenos.html" />
+<meta property="og:title" content="Laura Nails | Manicure y pedicure a domicilio en Medellín" />
+<meta property="og:image" content="https://sahasand.github.io/MDENailBooking/og-image.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="description" content="Seis diseños para el sitio de Laura Nails, con el mismo contenido." />
+
+<!--
+  SHOWCASE. Lists every design of the Laura Nails site with a live
+  thumbnail and a link:
+    index.html    the home page: a hand over the valley, with nails the visitor paints
+    color.html    the color picker design (the home page before the showcase)
+    3d.html       3D nails
+    chat.html     a conversation with Laura
+    zine.html     the earlier art-zine design
+    classic.html  the first, restrained design
+  The thumbnails are the real pages scaled down, so they never go stale.
+  To change the home page: rename the current index.html, rename the chosen design to index.html, and fix the names here.
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+  :root { --bg: #EEEDEA; --card: #F9F8F6; --ink: #1B1A19; --soft: #5C5955; --line: #D2CFC9; --edge: clamp(1.25rem, 4vw, 3rem); }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { background: var(--bg); -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Figtree", "Segoe UI", system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.6; }
+  html[data-lang="es"] body [lang="en"], html[data-lang="en"] body [lang="es"] { display: none !important; }
+  a { color: inherit; }
+  p { margin: 0; }
+  h1, h2 { margin: 0; font-weight: 500; text-wrap: balance; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .wrap { max-width: 96rem; margin-inline: auto; padding-inline: var(--edge); }
+
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.5rem; }
+  .brand { font-weight: 600; }
+  .brand span { color: var(--soft); font-weight: 400; }
+  .lang { display: flex; gap: .15rem; padding: .2rem; border: 1px solid var(--line); border-radius: 999px; }
+  .lang button { appearance: none; border: 0; border-radius: 999px; margin: 0; padding: .42em .85em; background: none; color: var(--soft); font: inherit; font-size: .78rem; font-weight: 600; letter-spacing: .06em; cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+
+  .head { padding-block: clamp(2rem, 6vw, 4.5rem) clamp(2rem, 5vw, 3.5rem); }
+  .head h1 { max-width: 18em; font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.1; letter-spacing: -.02em; }
+  .head p { max-width: 38rem; margin-top: 1.1rem; color: var(--soft); font-size: 1.15rem; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.25rem, 2.2vw, 2rem); padding-bottom: clamp(3rem, 7vw, 5rem); }
+  @media (max-width: 78rem) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 52rem) { .grid { grid-template-columns: minmax(0, 1fr); } }
+
+  .card { position: relative; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 14px; background: var(--card); overflow: hidden; transition: border-color .2s ease, box-shadow .2s ease; }
+  .card:hover { border-color: var(--ink); box-shadow: 0 22px 40px -28px rgba(27, 26, 25, .55); }
+  .view { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1px solid var(--line); background: #fff; }
+  .view iframe { position: absolute; top: 0; left: 0; width: 1280px; height: 800px; border: 0; transform-origin: 0 0; transform: scale(var(--k, .4)); pointer-events: none; }
+  .text { display: flex; flex-direction: column; align-items: flex-start; flex: 1; padding: clamp(1.25rem, 2.5vw, 1.9rem); }
+  .card h2 { font-size: 1.6rem; line-height: 1.2; font-weight: 600; }
+  .card h2 a { text-decoration: none; }
+  .card h2 a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+  .card h2 a:focus-visible { outline: none; }
+  .card:has(h2 a:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .badge { margin-bottom: .6rem; padding: .15em .8em; border: 1px solid var(--line); border-radius: 999px; font-size: .8rem; font-weight: 600; color: var(--soft); }
+  .badge.live { border-color: var(--ink); background: var(--ink); color: #fff; }
+  .card p { margin: .6rem 0 1.4rem; color: var(--soft); }
+  .open { margin-top: auto; padding: .7em 1.25em; border-radius: 8px; background: var(--ink); color: #fff; font-weight: 600; font-size: .95rem; line-height: 1.2; }
+
+  .foot { padding-block: 1.5rem 3rem; border-top: 1px solid var(--line); color: var(--soft); font-size: .92rem; }
+</style>
+</head>
+<body>
+
+<header class="wrap bar">
+  <p class="brand">Laura Nails <span>Medellín</span></p>
+  <div class="lang" role="group" aria-label="Idioma / Language">
+    <button type="button" data-lang="es" aria-pressed="true" aria-label="Español">ES</button>
+    <button type="button" data-lang="en" aria-pressed="false" aria-label="English">EN</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="head">
+    <h1><span lang="es">Seis diseños para el sitio de Laura</span><span lang="en">Six designs for Laura's site</span></h1>
+    <p lang="es">Los mismos servicios, los mismos textos y el mismo WhatsApp. Lo que cambia es el diseño. El primero es el que está en vivo.</p>
+    <p lang="en">The same services, the same words and the same WhatsApp. Only the design changes. The first one is live.</p>
+  </div>
+
+  <div class="grid">
+
+    <article class="card">
+      <div class="view"><iframe src="index.html" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe></div>
+      <div class="text">
+        <span class="badge live"><span lang="es">En vivo</span><span lang="en">Live</span></span>
+        <h2><a href="index.html"><span lang="es">El mirador</span><span lang="en">The lookout</span></a></h2>
+        <p lang="es">Una mano frente a Medellín, con uñas que se pintan de verdad. El diseño y la hora se vuelven el mensaje de WhatsApp.</p>
+        <p lang="en">A hand held up over Medellín, with nails you really paint. Your design and the time of day become the WhatsApp message.</p>
+        <span class="open" aria-hidden="true"><span lang="es">Abrir</span><span lang="en">Open</span></span>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="view"><iframe src="color.html" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe></div>
+      <div class="text">
+        <span class="badge"><span lang="es">Anterior</span><span lang="en">Previous</span></span>
+        <h2><a href="color.html"><span lang="es">Escogé el color</span><span lang="en">Pick your polish</span></a></h2>
+        <p lang="es">Un campo de color con cinco tonos. Al tocar un tono, toda la página se pinta de ese color.</p>
+        <p lang="en">A field of color with five shades. Tap a shade and the whole page is repainted in it.</p>
+        <span class="open" aria-hidden="true"><span lang="es">Abrir</span><span lang="en">Open</span></span>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="view"><iframe src="3d.html" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe></div>
+      <div class="text">
+        <span class="badge"><span lang="es">Nuevo</span><span lang="en">New</span></span>
+        <h2><a href="3d.html"><span lang="es">Uñas en 3D</span><span lang="en">3D nails</span></a></h2>
+        <p lang="es">Cinco uñas esmaltadas flotan en 3D. Se acomodan distinto al hacer scroll, y al tocar una la página toma su color.</p>
+        <p lang="en">Five lacquered nails float in 3D. They rearrange as you scroll, and tapping one gives the page its color.</p>
+        <span class="open" aria-hidden="true"><span lang="es">Abrir</span><span lang="en">Open</span></span>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="view"><iframe src="chat.html" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe></div>
+      <div class="text">
+        <span class="badge"><span lang="es">Nuevo</span><span lang="en">New</span></span>
+        <h2><a href="chat.html"><span lang="es">Una charla con Laura</span><span lang="en">A chat with Laura</span></a></h2>
+        <p lang="es">La página se lee como una conversación: las preguntas de quien visita a la derecha y las respuestas de Laura a la izquierda.</p>
+        <p lang="en">The page reads as a conversation: the visitor's questions on the right and Laura's answers on the left.</p>
+        <span class="open" aria-hidden="true"><span lang="es">Abrir</span><span lang="en">Open</span></span>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="view"><iframe src="zine.html" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe></div>
+      <div class="text">
+        <span class="badge"><span lang="es">Renovado</span><span lang="en">Refreshed</span></span>
+        <h2><a href="zine.html"><span lang="es">Fanzine tropical</span><span lang="en">Tropical zine</span></a></h2>
+        <p lang="es">Collage de fotos y colores de atardecer sobre papel blanco. Renovado: más limpio y sin adornos sueltos.</p>
+        <p lang="en">A photo collage and sunset colors on white paper. Refreshed: cleaner, with the loose decorations gone.</p>
+        <span class="open" aria-hidden="true"><span lang="es">Abrir</span><span lang="en">Open</span></span>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="view"><iframe src="classic.html" title="" tabindex="-1" aria-hidden="true" loading="lazy"></iframe></div>
+      <div class="text">
+        <span class="badge"><span lang="es">Renovado</span><span lang="en">Refreshed</span></span>
+        <h2><a href="classic.html"><span lang="es">Clásico</span><span lang="en">Classic</span></a></h2>
+        <p lang="es">Sobrio y editorial, con fotos de cada servicio. Renovado en versión de noche: fondo ciruela oscuro y rosa guayaba.</p>
+        <p lang="en">Restrained and editorial, with a photo for each service. Refreshed as a night edition: deep plum with guayaba pink.</p>
+        <span class="open" aria-hidden="true"><span lang="es">Abrir</span><span lang="en">Open</span></span>
+      </div>
+    </article>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p lang="es">Página para elegir un diseño. Todos llevan al mismo WhatsApp de Laura.</p>
+    <p lang="en">A page for choosing a design. They all lead to the same WhatsApp for Laura.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var titles = { es: 'Laura Nails | Seis diseños', en: 'Laura Nails | Six designs' };
+
+  // Thumbnails are 1280px-wide pages scaled to fit their card
+  var views = document.querySelectorAll('.view');
+  function fit() { views.forEach(function (v) { v.style.setProperty('--k', v.clientWidth / 1280); }); }
+  fit();
+  window.addEventListener('resize', fit);
+
+  function setLang(lang) {
+    root.lang = lang;
+    root.dataset.lang = lang;
+    document.title = titles[lang];
+    document.querySelectorAll('[data-lang]').forEach(function (b) {
+      if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+    });
+  }
+  document.querySelectorAll('.lang button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      setLang(b.dataset.lang);
+      // The designs read the same saved language when they load
+      try { localStorage.setItem('lang', b.dataset.lang); } catch (e) {}
+      document.querySelectorAll('.view iframe').forEach(function (f) {
+        try { f.contentWindow.location.reload(); } catch (e) {}
+      });
+    });
+  });
+  var stored = null;
+  try { stored = localStorage.getItem('lang'); } catch (e) {}
+  setLang(stored === 'en' ? 'en' : 'es');
+})();
+</script>
+
+</body>
+</html>
