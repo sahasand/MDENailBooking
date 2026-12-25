@@ -8,7 +8,7 @@ Single-file static marketing site for "Laura Nails" — in-home manicures/pedicu
 
 Tracked files at the root:
 
-- `index.html` — the home page, live since 2026-12-24: the "El mirador" design. A hand held up over a drawn Medellín, with nails the visitor paints. The only page meant for customers and search engines. See "Architecture (`index.html`, El mirador)" below.
+- `index.html` — the home page, live since 2026-12-24: the "El mirador" design. A hand held up over a drawn Medellín, with nails the visitor paints. The only page meant for customers and search engines; every other page carries `noindex`. See "Architecture (`index.html`, El mirador)" below.
 - `disenos.html` — the showcase (`noindex`): a neutral page with a live thumbnail and link for each of the six designs. It was the home page from 2026-11-15 to 2026-12-24. The home page does not link to it; the design options do.
 - `color.html` — the design that was live until 2026-11-15 (HTML + inline CSS in `<style>` + inline JS in `<script>`). "Pick your polish" design: a saturated color field, sign-painter headline, photos cropped to nail shapes, and a five-shade picker that repaints the whole page.
 - `zine.html` — an earlier design (art-zine: collage hero, marquees, spinning stamp), kept as an option. Restyled 2026-11-15 by a CSS block at the end of its `<style>` ("Restyle"): white paper instead of cream, a sharper sunset palette, serif italics instead of handwriting for the big accents, a smaller hero headline, and its flowers, stars, arrows, tildes and emoji removed from the markup and strings. Deleting that block restores the old colors but not the removed symbols.
@@ -111,7 +111,6 @@ These were considered and explicitly removed/declined — don't add them back wi
 ## Open loops
 
 - `3d.html` and `chat.html` were checked in desktop Chrome and at 390px in an iframe, not on a real phone. The 3D page's no-WebGL and reduced-motion paths are untested.
-- `color.html`, `zine.html` and `classic.html` have no `noindex`, so search engines can still list those older versions next to the home page.
 
 - `laura-nails.webp` has a visible Gemini sparkle in its bottom right corner. The current crops hide it; replace the photo or keep that corner cropped.
 - `zine.html` still shows flowers and stars in its marquee (CSS `::after`) and an "EST 2024" stamp, against the copy rules above.
